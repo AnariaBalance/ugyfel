@@ -153,6 +153,7 @@ td.miss{color:var(--muted);font-family:var(--f-body);font-size:13px}
 .icard .calc{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:var(--accent-soft)}
 .icard .calc.warn{background:var(--warn-soft);border-left:3px solid var(--warn)}
 .meter.mini .top{font-size:13px}
+.icard .sub2{margin:-4px 0 8px;font-size:13px;color:var(--muted,#5b6470)}
 tr.mr td{font-size:13px}
 tr.mr td.lbl{white-space:normal;min-width:220px}
 @media (max-width:560px){tr.mr td.lbl{min-width:0}th,td{padding:9px 8px}}
@@ -194,7 +195,7 @@ table.vv tr.priv td{background:var(--bg)}
 </div>
 <main id="app" class="wrap" hidden></main>
 <script>
-const PAYLOAD = {"salt": "a142q6SpfOL/PEI6M0F8Kw==", "iv": "uQ8qzkTHRzlbbh88", "iter": 600000, "ct": "nC4TsHcm3gDl9Rx6mMDGDmydxYakxOYf0cqfcuD+xE54+NgE//3E2HSRgU5+sZe137cHYg/WtQnPGMIvdOs3OH283WTEQSlMxaxul0qd1kQRm5L/PBJJSd/1vSg3b5XXKQsCkVxJY/E8AA2rsj5wXAw7opMIeNkYH5Yk3HWzR+9SNf+ip46zUO9cMaTM8PTVGt1dUdmhYRiJaV0Tx4llsbwzOo9kb47J4oItepiaJ5IZvMcQ7TGmL1xA2GNipKM4C5Xxyj9BCFDinQuXJBtYivtOjQhMABfheDbYPmnj5jAFnr630+nuVR/6lAp8ABajp8Fm6SwI8wGqy1eAu5mHouoiI64Rp+ZemF/DcXRelgb/iPMMgaa9dlDOvjx7U3i7YPWjxz0HsrQidmJseK1W5ZXCNoZWekvicr7A7p8lfh/MFHGAZXDEaWqT2d2w3nJL0fHVaVScDcZafQ4CiIfLQWKnNU2nCLKVMafyl73EeKBJx7efoS1S8Rx2+soZwWe2nF5mja0niRbvHf6J8Z35VFsr20p2qoqgaFg4LmNRCON/C/3iQfx6qZpgykbMZZo9sDPanwRYgr6fKOYhvifaj9O/xb7bzWbDQEothFm08irf+VV/YeHtL/W5wiJSjO0Y2knDVo906Uy7DzTUhHuIa6b7gyqn3d6Ew+gRasWKWiasESl9ckUPMZfLEeCxrZRvOfc05xt49H0MNeaJL3PP1ILUX9U7trgJtxov6z8cS2xHRuPg0zlN+2ukXGO6r2hi2scHrBMvs9WOQTQBytfga79MUpmiPgArh1k0eWTm8NDB/dWuMjXgbTu+Nr8vHg=="};
+const PAYLOAD = {"salt": "82dsc3Wl2xiFgijBK2u0+Q==", "iv": "GOhzMwReBpo7ohWI", "iter": 600000, "ct": "HGyjXssbVWO8UGBmwAtArgGaoYQxAZuulctaf89gYZDUk3hxcHE88wkRKQIp7xOq78wrbwyhyjwVHmNEDhJG3UZYXINkm/Rq7eZsDLaRWf7w1eRteTSge47lXGboLshva2gc8INSwJ6ai6nlLm4kDiugiHK4DThpHm82WrzfvMe0kZVIDWlvO6TH6LgJ+Gdj2mhgWLXzkpPHvsPfmgLpovOfJ7N/KB/MunogvVJ/6tMqAZRSi9GGM7KaeQr8UnlhAWyVeOCkQfJofERQGuhAUYPuhIw6dLSR2hQ2nA2DNAJ0qySPCG9c0flb3G7tu8VuCGGiWkmNHvaUmXiJBPjlpa4VM73/G/DPSbLaFlqNfWMY9BUWyEPUnucVg9N3iHYwtn0pP7tIq3WQsKQY4m5W7JAzpY1fpYtcXDQrb8ZvDZbdpRVIgerHnp1/cD5IjL4rJCPgQLtjhaaiQNeLdJwXo5zdNq2k/hiOZAgh7OyTIj/YuD/qIMhYoIMa5RNehtqCeZczJfRsuovn3ZEj+/OzKcqXV1VqbRIhMvgjZSdTd24TmoLM+rdARnskHiQOoU9xpIyJIhoWqeYt/zd52QN046yFNlTLTxed6YsoBudrprNGMDhdrWqDEyAxiI0QETNEKhZB5DfG7ji1jifzCJWAhDSi/WQFoF//wVQKB3IqQBdBibj3C19TyLMfoNEC2JRRYNzGM1N514FpH1/OoR5m1+2+e8RrANYNLUEKQWb19YdPCLUNDSyNghpk9ZYHP/dozpcA1YI6kZRHyI1ZIPCoRkLFy3SFC1KTnJP15yEqWDmv/JtzYqnlZI1Xl5Ksi+e0ikH8rZo3Fk7mKyvH7Id//9pb"};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -333,10 +334,18 @@ function render(d, app){
   // tájékoztató: mi jár a KATA-keret és az alanyi ÁFA-mentességi határ túllépésével (ügyfelenként bekapcsolható)
   let infoSec = "";
   if (d.tajekoztato) {
-    const AH = d.afa_hatar || 20000000, elotte = d.afa_elotte, elotteOk = elotte != null || !C.st;
+    const AHev = d.afa_hatar || 20000000, elotte = d.afa_elotte, elotteOk = elotte != null || !C.st;
+    // év közben kezdett vállalkozásnál az ÁFA-határ időarányos (a kezdés napjától az év végéig)
+    const yd = (+d.year % 4 === 0) ? 366 : 365, D0 = s => Date.UTC(+s.slice(0,4), +s.slice(5,7)-1, +s.slice(8,10));
+    const akN = d.afa_kezdet ? (D0(d.year+"-12-31") - D0(d.afa_kezdet))/864e5 + 1 : yd;
+    const AH = Math.round(AHev * akN / yd);
+    const runDays = (D0(d.asOf) - D0(d.afa_kezdet || d.year+"-01-01"))/864e5 + 1;
     const aUsed = C.used + (elotte || 0), aPct = aUsed / AH * 100;
     const projOver = C.proj != null && C.proj > C.keret ? C.proj - C.keret : 0;
     const aProj = C.proj != null ? C.proj + (elotte || 0) : null;
+    const rate = C.used / runDays, toHit = rate > 0 ? Math.ceil((AH - aUsed) / rate) : 1e9;
+    const hitD = new Date(D0(d.asOf) + toHit*864e5), hitS = hitD.toISOString().slice(0,10);
+    const hitTxt = aUsed < AH && hitS <= d.year+"-12-31" ? `Az eddigi átlagos ütemben kb. <b>${hdLong(hitS)}</b> körül érnéd el a határt. ` : "";
     infoSec = `
   <section>
     <h2>Mi történik, ha túllépnéd a keretet?</h2>
@@ -356,9 +365,11 @@ function render(d, app){
       </div>
       <div class="icard">
         <h3>Alanyi ÁFA-mentesség (${ft(AH)})</h3>
+        ${d.afa_kezdet?`<p class="sub2">Mivel a vállalkozásodat ${hdLong(d.afa_kezdet)} indítottad, a ${ft(AHev)}-os éves határ időarányos része vonatkozik rád: ${ft(AHev)} × ${akN}/${yd} nap.</p>`:""}
         <ul>
           <li>Amíg a ${+d.year}. évi bevételed nem éri el a ${ft(AH)}-ot, nem kell áfát felszámolnod a fuvarokra.</li>
-          <li>Ez a határ <b>az egész naptári évre</b> szól: a KATA előtti ${+d.year}. évi vállalkozói bevételed is beleszámít. (Ha a vállalkozásodat év közben kezdted, a határ időarányosan kisebb.)</li>
+          ${d.afa_kezdet?`<li>A határ a ${+d.year}. évi <b>teljes bevételedre</b> vonatkozik (pénztárgép, számlák, lemondási díjak, borravalók együtt), és <b>nem azonos a KATA-kerettel</b>: attól függetlenül kell figyelni.</li>`
+            :`<li>Ez a határ <b>az egész naptári évre</b> szól: a KATA előtti ${+d.year}. évi vállalkozói bevételed is beleszámít. (Ha a vállalkozásodat év közben kezdted, a határ időarányosan kisebb.)</li>`}
           <li>Ha túllépnéd, <b>már a túllépést okozó fuvartól</b> áfakörös leszel: 27% áfát kell fizetni. Mivel az árak nem változnak, ez a bevételed kb. 21%-a (27/127).</li>
           <li>Ilyenkor 15 napon belül be kell jelenteni a NAV-nak, és áfabevallást kell beadni. Az alanyi mentességet utána csak a következő években lehet újra választani.</li>
           <li>A Bolt-jutalék utáni fordított áfa ettől független, azt most is fizetned kell.</li>
@@ -367,7 +378,7 @@ function render(d, app){
         <div class="bar"><i class="${aPct>=100?"over":""}" style="width:${Math.min(aPct,100)}%"></i></div></div>
         ${!elotteOk ? `<p class="calc">A KATA előtti, ${hdLong(d.kata_kezdet)} előtti ${+d.year}. évi bevételedet még rögzítjük, ezért az ÁFA-határhoz mért összeg egyelőre <b>csak a katás időszakot</b> tartalmazza.</p>`
           : aPct >= 100 ? `<p class="calc warn"><b>Elérted az ÁFA-mentességi határt.</b> Kérlek, azonnal keress minket.</p>`
-          : aProj != null && aProj >= AH ? `<p class="calc warn">Az eddigi ütemben év végéig elérheted a határt. Keress minket, mielőtt túllépnéd!</p>`
+          : aProj != null && aProj >= AH ? `<p class="calc warn"><b>Figyelem:</b> még ${ft(AH - aUsed)} fér bele. ${hitTxt}Keress minket, mielőtt túllépnéd!</p>`
           : `<p class="calc">Még ${ft(AH - aUsed)} fér bele az év végéig.</p>`}
       </div>
     </div>
