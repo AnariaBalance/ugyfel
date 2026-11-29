@@ -196,7 +196,7 @@ table.vv tr.priv td{background:var(--bg)}
 </div>
 <main id="app" class="wrap" hidden></main>
 <script>
-const PAYLOAD = {"salt": "oCKwwzuk95UFbhakLQF06g==", "iv": "4o2cT2CPMDxtPpAv", "iter": 600000, "ct": "hKNWjoF+BfZfRiNpaKmTsY9kLmlSwK40I/rOiTFv55j3wgcwDhQB3aLih4y6mDZeiuR/LX/NjZLDANJg4fjTWcrdKIknzmwt0R2G3jSFyV5PIgbhf3x3D/XRGeb7UxYfZdkMbtnEG/KV0xw8TVT5PNpQ8LA3ihbmCvdz10knRSQQjYXLxTrnU2t6Av4zxPaL9/VJKzRxkYM01QdfhIwVq/R8ui1hXeu8BOhYnM7GSBct6bBd4yL41bpQ6VNJRV7ty+PnCn55z/KI6/P6OkS4IQM3yKF+gAlf4vVf6nzzKOi+aQxfEQImuZiOyPHRmflZV1BbnNBgPAdBWdKVnJORgXddzIR34HtCiuqWmj1zFp7KGzVgcr06pijEVpF4h/raCNRKIRCN8KK4TfxIpMuwLjgKDu3xKb47bMngXFU5wZ91/gTmiuBZV85Ioo70vA6kkxbECIfXsbok6hy/v5f9o/D/OwEm9Zsi4fWrJTvUmNjDxqvCeXwS132akunKrp30q4H/qYeVQ9guHW6/svhYeiNYJdu/GcgHti09/sdrVyhywq0MmXMd+DihkBkvu8f2VgbrSVS1DwK3XH86dqgms9pwy7HnoYK0viZS5nMaGbf89zjIohmcfj1YF+yfsdd66yxi5hUbbRolDOuIBD+A3m7B0HzDFWDUfVKFu0akWY6eKvrIPgSwtyYpyc6BHXvejlS9IcUtdLrq5+BDk2a3rYTnnXilKo1eUVKduAIKoYAhv0XCatDIOGxLDLKlP/3w/UWIncI5bQjDT/9Rng2lC/F5xMAnh2hRMBOMUgEnOWHCq17sVFOtow/2BUOAsEtjZKtWfTvoMnqL2GR3V6u2tZxv"};
+const PAYLOAD = {"salt": "u+QR7MqgvHpZTJKqF0K5Vw==", "iv": "NG/0Hyx21NCOXQO2", "iter": 600000, "ct": "yRNc7neWGeI7lAlJDnN4s6rQPstrCmp0sojEJ5G58fpiXIY5VUqxoT78tlJKfGknCSwYKMqz3sdj/xWoJlSqMZKnf6Ts3rhPFfBHQ7BcexVczU7ndlTKqs+IE0M2CAT4vWyh5f3TFCYoImqzhD1hn7GCr+l8f8vFGEO/JpHe/xy/ta2pxNf0JJR+dd3YbGnCldlDi0swt7C6gI7xSnf/3oB/55H+eWnRtYz9KB8y4DgaYSGmynZAc8iHrTrKZqVW5eDCVOUZ1ZuHWGKdFeJxCOrU0ZSImHM3PIwhDqj6Feh19uIP6DBn1gBApKmKP4quBfBw43WlK9w7nruXoq7R38A7VYfE0BRoRz5vXguYytHFBft4pIu3ArT3nVefJW9AruWQpKlH7rSGnkJ7PfJJVFaj9ch4M0Yv0OYDR1YaOKXFd9QJ67qcpm4ssNG+FR+os4/TB4SFZQNmqHzwPNom9uQJt8nt6BbiaIQxzl46wQrNi2A942jSlGpTudcHEI4zV7himBN/plGzOZVIwvJ0eElLgHekAZX9TKyFb99okvWlIK2khJj8hcJjKN3JU/8XU2j3V4VGZWvcGrLmXd62UWpwHUSNpIRWPAhdi2X+2SQRGSCMAZz1GTiTZmjIn92f5rmYtnvsCq36+2HDwmjQEgqTlxM/HM/Vx4G2ydvabixv7YFASAx2K+ohoBpqHGZCm4cFfdDexpCfKneQuK+b75S7SNkZuq9/JRiemNFLeb28MAKkkJBaytJt08GFrC0kgQ5mNgB1q5wlSo8BmjDYk+84tY3PMjL2DVNBuLJUMKxGv2oC2RNX5NpjbQpYathnUPWt4XEFJdPEU7VXqYXRdMg="};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -373,12 +373,13 @@ function render(d, app){
         <h3>Alanyi ÁFA-mentesség (${ft(AH)})</h3>
         ${d.afa_kezdet?`<p class="sub2">Mivel a vállalkozásodat ${hdLong(d.afa_kezdet)} indítottad, a ${ft(AHev)}-os éves határ időarányos része vonatkozik rád: ${ft(AHev)} × ${akN}/${yd} nap.</p>`:""}
         <ul>
-          <li>Amíg a ${+d.year}. évi bevételed nem éri el a ${ft(AH)}-ot, nem kell áfát felszámolnod a fuvarokra.</li>
+          <li>Amíg a ${+d.year}. évi bevételed nem éri el a ${ft(AH)}-ot, nem kell áfát felszámolnod${d.bolt&&d.bolt.length?" a fuvarokra":""}.</li>
           ${d.afa_kezdet?`<li>A határ a ${+d.year}. évi <b>teljes bevételedre</b> vonatkozik (pénztárgép, számlák, lemondási díjak, borravalók együtt), és <b>nem azonos a KATA-kerettel</b>: attól függetlenül kell figyelni.</li>`
-            :`<li>Ez a határ <b>az egész naptári évre</b> szól: a KATA előtti ${+d.year}. évi vállalkozói bevételed is beleszámít. (Ha a vállalkozásodat év közben kezdted, a határ időarányosan kisebb.)</li>`}
-          <li>Ha túllépnéd, <b>már a túllépést okozó fuvartól</b> áfakörös leszel: 27% áfát kell fizetni. Mivel az árak nem változnak, ez a bevételed kb. 21%-a (27/127).</li>
+            : C.st ? `<li>Ez a határ <b>az egész naptári évre</b> szól: a KATA előtti ${+d.year}. évi vállalkozói bevételed is beleszámít.</li>`
+            : `<li>Ez a határ <b>az egész naptári évre</b> (január 1. – december 31.) szól, és <b>nem azonos a KATA-kerettel</b>: attól függetlenül kell figyelni.</li>`}
+          <li>Ha túllépnéd, <b>már a túllépést okozó ${d.bolt&&d.bolt.length?"fuvartól":"eladástól"}</b> áfakörös leszel: áfát kell fizetni (általában 27%-ot). Ha az áraidat nem emeled, ez a bevételed kb. 21%-a (27/127).</li>
           <li>Ilyenkor 15 napon belül be kell jelenteni a NAV-nak, és áfabevallást kell beadni. Az alanyi mentességet utána főszabály szerint a megszűnést követő második év végéig nem lehet újra választani.</li>
-          <li>A Bolt-jutalék utáni fordított áfa ettől független, azt most is fizetned kell.</li>
+          ${d.bolt&&d.bolt.length?`<li>A Bolt-jutalék utáni fordított áfa ettől független, azt most is fizetned kell.</li>`:""}
         </ul>
         <div class="meter mini"><div class="top"><span class="t">${pc(aPct)}</span><span class="num">${ft(aUsed)} / ${ft(AH)}</span></div>
         <div class="bar"><i class="${aPct>=100?"over":""}" style="width:${Math.min(aPct,100)}%"></i></div></div>
