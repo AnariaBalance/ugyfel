@@ -152,6 +152,10 @@ tr.mr td.lbl small{display:inline;margin-left:6px}
 tr.mr.sz td.lbl small{color:var(--ink-2)}
 td.lbl .qx{font-size:14px}
 .split{display:flex;flex-wrap:wrap;gap:4px 14px}
+table.vv td.lbl{white-space:normal;min-width:180px}
+table.vv td.lbl small{display:block}
+table.vv tr.priv td{background:var(--bg)}
+.more{margin-top:10px;font:inherit;font-size:13.5px;font-weight:600;background:none;border:0;padding:0;color:var(--accent);cursor:pointer}
 </style>
 <div id="lock" class="lock">
   <div>
@@ -170,7 +174,7 @@ td.lbl .qx{font-size:14px}
 </div>
 <main id="app" class="wrap" hidden></main>
 <script>
-const PAYLOAD = {"salt": "OlWh49uEw8fDbOs9aPqP5Q==", "iv": "lsjdH2gEDKPSxeRb", "iter": 600000, "ct": "0+LYSm/I61YM8WKXMYvVZQ7dF5hYAfcosbgg+LhIAA5C/KFUrml2mvjMIq1jruZubzEAXCZAlMNRV9hlROAOANKipN+rHo6YrgFK8XrUNRtiHzFx+JAx2COjN7dBeWlSmgKGv4rDBLsgAND0cHxtjvw2ISDUwllejkJ4eZFUKGx+nZUt6oJsByvMDsdcZFGXBCbqb3tmBoaRnsXSRlXTEL2jkbKbIqOrdo1S7hrelEtuQyQ98wFZk6RbCxXFLhdCXPH5NDVwCEne62kR0LSyRpqPggUE0TZKDYZ1MIEc7l9SsTwuBE9ejKODvXltJsVvcuL3Lkz7xd0+USDj6GLiXCEkGFU4R+liRKbe6h213nKk1xEpQRL3VXpmmJHKeC9u3EzUvwApq9L2nqh5AL/GGMXiNfXQpucxkNW5mPzpOY+g0wT2v4yVeig6FnghJnxRt8FtYhXLpYnRgoSPUghS3PyNwJJSPPTNkkE7l13XSvsBQ8i9dDVqY8bfkE0Y4/58fxaEIGQH6V9WVNFzwJcXBuq/NKprlviSPsrM03tolucEyzfR4CnjNhVbgO2RRwVP9WA22KCo3WcH/j/CDnRi23FARVZ+Vw6fVxXmfbAmMMT6PRJuqAutKTesK1v9hi4wI1dxyxptTy9VPnDyh4W+M0+71Xj3Z6upv3ZRxzg8+8zgbWiV"};
+const PAYLOAD = {"salt": "czXQQZTT9RiPT9hYvAoLUQ==", "iv": "ljpUd0yxa9uyMLyD", "iter": 600000, "ct": "8kcgMlAa0BJNHOX69mk4Y92y+luqUA85rrvGDV6uRAMncwS83Dvk5LUpIyMukNQXKyt6e0I9hWjD0/Ov1n3yyqm/FueQTqvkyS8xz0Fhb0Ssf1ofVG9c1iPQPq8tD1kFC3zLtdDvSWPLyxU/+gqj/XUi7hypDKbKQvVXP9EtkR7jtI6I/PS3Kdz5twTqu3QNWQ/j6A+GFiO6HASvftXpEIfnjrlL75S+WBgmYLuo/E0x9+YAM0i1l0EnZ83OgJ8W3sAa8WZI7m9IH7AkB2wZlnFLG5rv4pWqTCyCD97I6wxp8bVxQRJUzs0ba1lR8gGisrkkTYvYW5X2kfVdNIiHH1cab7DZSb/pz7tpTKuRCGiQQ/yidEJS3A2XF1HqNVfdDvtzBaMxsZh3UDPJPwYmWuWuxMcT51ufR/MWcS6XaJNUmuw/Voe8L8J+A+S8aMWS3CAsO+mODDKN+cGsV9sZ5nzDV5iLSDUDxqwcc6BVR1m2toimIFHW8PS7aUgeyXamKD7BjoihpptQORRNSeDK+M0CZTSke/1Dc98X4dEpPivBVlKwLEJCOo2KzvXrYKnKF7dAi0L3MUvxJaorsXHsuLjDNJwCJpx76v9z/ZqOKLKVKTKhRKOwAQmBoANODd3Wbhr33Hq9gMAHlOYqqUFH4lo/D6P7rrqo49kJqTXRS79slJPF"};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -275,6 +279,25 @@ function render(d, app){
     const det = mt.map(t=>{ const desc = t.t==="sz" ? `${esc(t.sz)} · ${esc(t.v)}${t.f?` · ${FIZ[t.f]||esc(t.f)}`:""}` : `${SRC[t.t]}${t.n?` · ${t.n} nyugta`:""}`;
       return `<tr class="mr${t.t==="sz"?" sz":""}" data-m="${i}" hidden><td class="lbl">${dLbl(t.d)}<small>${t.t==="sz"?"Számla: ":""}${desc}</small></td>${sp?`<td>${t.t!=="sz"?ft(t.o):""}</td><td>${t.t==="sz"?ft(t.o):""}</td><td></td>`:`<td>${ft(t.o)}</td>`}<td class="hide-n"></td><td class="hide-n"></td></tr>`; }).join("");
     return head + det; }).join("");
+  // vevőnkénti összesítés: számlák vevőnként, a nyugtás/pénztárgépes forgalom magánszemélyeknek
+  const byV = {};
+  T.filter(t=>t.t==="sz").forEach(t=>{ const k=(t.v||"ismeretlen vevő").trim(); const e=byV[k]||(byV[k]={n:0,o:0,last:""}); e.n++; e.o+=t.o; if (t.d>e.last) e.last=t.d; });
+  const vl = Object.entries(byV).sort((a,b)=>b[1].o-a[1].o);
+  const privO = T.filter(t=>t.t!=="sz").reduce((a,t)=>a+t.o,0), privN = T.filter(t=>t.t!=="sz").reduce((a,t)=>a+(t.n||0),0);
+  const vTot = privO + totSz;
+  const share = o => vTot ? pc(o/vTot*100) : "–";
+  const vRow = ([k,e],i) => `<tr${i>=10?' class="vx" hidden':""}><td class="lbl">${esc(k)}<small>${e.n} számla · utolsó: ${hdLong(e.last)}</small></td><td>${ft(e.o)}</td><td class="hide-n">${share(e.o)}</td></tr>`;
+  const vevok = vTot ? `
+  <section>
+    <h2>Bevétel vevőnként</h2>
+    <p class="lead">${vl.length ? `Kiállított számláid vevőnként összesítve${privO?`, mellette a ${isPg?"pénztárgépes":"nyugtás"} forgalmad, ami magánszemélyektől származik`:""}.` : `Idén minden bevételed ${isPg?"pénztárgépes":"nyugtás"} forgalom magánszemélyektől; számlát ${d.year}-ban még nem állítottál ki.`}</p>
+    <div class="tbl"><table class="vv"><thead><tr><th>Vevő</th><th>Bevétel</th><th class="hide-n">Arány</th></tr></thead><tbody>
+      ${privO?`<tr class="priv"><td class="lbl">Magánszemélyek<small>${isPg?"pénztárgép":"nyugta"}${privN?` · ${nf(privN)} nyugta`:""}</small></td><td>${ft(privO)}</td><td class="hide-n">${share(privO)}</td></tr>`:""}
+      ${vl.map(vRow).join("")}
+    </tbody><tfoot><tr><td class="lbl">Összesen${vl.length?` <small>${vl.length} vevő</small>`:""}</td><td>${ft(vTot)}</td><td class="hide-n">100%</td></tr></tfoot></table></div>
+    ${Math.abs(vTot - C.used) > 1 ? `<p class="lead" style="margin-top:10px">A ${ft(C.used - vTot)} különbözet kézzel rögzített havi összegekből jön, ezeknél nincs vevőnkénti bontás.</p>` : ""}
+    ${vl.length>10?`<button class="more" id="vmore" aria-expanded="false">Mind a ${vl.length} vevő mutatása</button>`:""}
+  </section>` : "";
   app.innerHTML = `
   <header>
     <div class="firm">Anaria Balance Kft. · ${d.year}. évi KATA-összesítés</div>
@@ -317,11 +340,15 @@ function render(d, app){
     <div class="tbl"><table><thead><tr><th>Hónap</th>${sp?`<th>${nyLbl}</th><th>Számla</th>`:""}<th>Havi bevétel</th><th class="hide-n">Év elejétől</th><th class="hide-n">Keretből</th></tr></thead><tbody>${rows}</tbody>
     <tfoot><tr><td class="lbl">Összesen</td>${sp?`<td>${splitOk?ft(totNy):""}</td><td>${splitOk?ft(totSz):""}</td>`:""}<td>${ft(C.used)}</td><td class="hide-n"></td><td class="hide-n">${pc(C.pct)}</td></tr></tfoot></table></div>
   </section>
+  ${vevok}
   <footer class="foot">
     <p><strong>Honnan származnak az adatok?</strong> A NAV-hoz beküldött adatokból (napi nyugta-összesítők, pénztárgép-zárások, számlák), illetve a könyvelésből. Ha valamelyik összeg nem stimmel, szólj nekünk.</p>
     <p><strong>Fontos KATA-szabály:</strong> katásként csak magánszemélynek számlázhatsz (kivéve a taxisokat). Ha cégnek vagy egyéni vállalkozónak állítanál ki számlát, előtte keress minket.</p>
     <p>Anaria Balance Kft. · utolsó frissítés: ${hdLong(d.asOf)}</p>
   </footer>`;
+  const vm = app.querySelector("#vmore");
+  if (vm) vm.addEventListener("click", ()=>{ const open = vm.getAttribute("aria-expanded") !== "true"; vm.setAttribute("aria-expanded", open);
+    app.querySelectorAll("tr.vx").forEach(r=>r.hidden = !open); vm.textContent = open ? "Csak az első 10 vevő" : `Mind a ${vl.length} vevő mutatása`; });
   app.querySelectorAll("button.qx[data-m]").forEach(b=>b.addEventListener("click", ()=>{
     const open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", open);
     app.querySelectorAll(`tr.mr[data-m="${b.dataset.m}"]`).forEach(r=>r.hidden = !open); }));
