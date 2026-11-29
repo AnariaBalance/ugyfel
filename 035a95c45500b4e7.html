@@ -145,6 +145,14 @@ td.miss{color:var(--muted);font-family:var(--f-body);font-size:13px}
 .warnbox{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:8px;border-left:4px solid var(--warn);background:var(--warn-soft)}
 .warnbox b{color:var(--warn)}
 .infobox{padding:12px 16px;border-radius:8px;background:var(--accent-soft);font-size:14px}
+.info2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.info2{grid-template-columns:1fr}}
+.icard{border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px}
+.icard h3{margin:0 0 8px;font-size:15px}
+.icard ul{margin:0 0 10px;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.icard .calc{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:var(--accent-soft)}
+.icard .calc.warn{background:var(--warn-soft);border-left:3px solid var(--warn)}
+.meter.mini .top{font-size:13px}
 tr.mr td{font-size:13px}
 tr.mr td.lbl{white-space:normal;min-width:220px}
 @media (max-width:560px){tr.mr td.lbl{min-width:0}th,td{padding:9px 8px}}
@@ -186,7 +194,7 @@ table.vv tr.priv td{background:var(--bg)}
 </div>
 <main id="app" class="wrap" hidden></main>
 <script>
-const PAYLOAD = {"salt": "4qfopLThlB1YwpCki8ubVA==", "iv": "QXljxNAnaBtSWBzX", "iter": 600000, "ct": "Ay9GZv9QyYBmgyKvq0Qeu2qpX4aO58/zvfiGLn4nKqk1fbpptadxd8kxFcdIFG0nXuU6rj+O0WC3QFHnftB0EupwMDF99UGNB072HRMfe0Rv7R/LYvKo5tI7H3Rc+bjln5Q6Lk9+7jDWGySHAf48lziJSyRwcXffMznPTeGhWF4lUOXhM3tFPZ3tbgwmR35WQt6tg1iSSZdyMctNFMUfLnB1j3kAdOO4L+7lZ6g9fQKWLFyy6JIWn663uxa3MBuvYPLkv6mpls1JixI0IK1RHAuNrHYFj+HtOzTPVj2S6diCxsiZCqwPv2VJ5VLFMqEv2FD2TAYs7FAj8h+IeVr6jLl2UQfmGfORdOs/j5n7tRrGPCAwIt87zyxQ/SIss4vjwRR6BjxZNShyGRGcvKZuFogxeQhbD8V25Q1pr3hv78YcVlCy9pbjVpOfIWpVu1cRAJvWfhUNqSJNgRx2V5HJC09ffJn2u4udnGo1j/nyY1bn2bMojeN5TPsL9gj2lr7n930Ab79XFyIAq2b/D9ZoVChkGJ9bszYV9S1PrdexyKesjRQNVPFfoUvNP9K1CwoSlKbcWngfYDsnUpPib+YJ+I+NCmddycpQYa2Lq8j/3NoMXIbn6k7gsKb8bN59IuSUg4d9XQJxHpNcgbp9ppivx0G77MTvm2crk3A1BekWDYPuiezyw4cWW2Q0/EyTZOK3etgev5MHr1FkNnc6Bq0GDIeQEVxNaC8+mzLgrPk="};
+const PAYLOAD = {"salt": "a142q6SpfOL/PEI6M0F8Kw==", "iv": "uQ8qzkTHRzlbbh88", "iter": 600000, "ct": "nC4TsHcm3gDl9Rx6mMDGDmydxYakxOYf0cqfcuD+xE54+NgE//3E2HSRgU5+sZe137cHYg/WtQnPGMIvdOs3OH283WTEQSlMxaxul0qd1kQRm5L/PBJJSd/1vSg3b5XXKQsCkVxJY/E8AA2rsj5wXAw7opMIeNkYH5Yk3HWzR+9SNf+ip46zUO9cMaTM8PTVGt1dUdmhYRiJaV0Tx4llsbwzOo9kb47J4oItepiaJ5IZvMcQ7TGmL1xA2GNipKM4C5Xxyj9BCFDinQuXJBtYivtOjQhMABfheDbYPmnj5jAFnr630+nuVR/6lAp8ABajp8Fm6SwI8wGqy1eAu5mHouoiI64Rp+ZemF/DcXRelgb/iPMMgaa9dlDOvjx7U3i7YPWjxz0HsrQidmJseK1W5ZXCNoZWekvicr7A7p8lfh/MFHGAZXDEaWqT2d2w3nJL0fHVaVScDcZafQ4CiIfLQWKnNU2nCLKVMafyl73EeKBJx7efoS1S8Rx2+soZwWe2nF5mja0niRbvHf6J8Z35VFsr20p2qoqgaFg4LmNRCON/C/3iQfx6qZpgykbMZZo9sDPanwRYgr6fKOYhvifaj9O/xb7bzWbDQEothFm08irf+VV/YeHtL/W5wiJSjO0Y2knDVo906Uy7DzTUhHuIa6b7gyqn3d6Ew+gRasWKWiasESl9ckUPMZfLEeCxrZRvOfc05xt49H0MNeaJL3PP1ILUX9U7trgJtxov6z8cS2xHRuPg0zlN+2ukXGO6r2hi2scHrBMvs9WOQTQBytfga79MUpmiPgArh1k0eWTm8NDB/dWuMjXgbTu+Nr8vHg=="};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -322,6 +330,50 @@ function render(d, app){
     <tfoot><tr><td class="lbl" id="vfootl"></td><td id="vfoot"></td><td class="hide-n" id="vfootp"></td></tr></tfoot></table></div>
     ${Math.abs(vTot - C.used) > 1 ? `<p class="lead" style="margin-top:10px">A ${ft(C.used - vTot)} különbözet kézzel rögzített havi összegekből jön, ezeknél nincs vevőnkénti bontás.</p>` : ""}
   </section>` : "";
+  // tájékoztató: mi jár a KATA-keret és az alanyi ÁFA-mentességi határ túllépésével (ügyfelenként bekapcsolható)
+  let infoSec = "";
+  if (d.tajekoztato) {
+    const AH = d.afa_hatar || 20000000, elotte = d.afa_elotte, elotteOk = elotte != null || !C.st;
+    const aUsed = C.used + (elotte || 0), aPct = aUsed / AH * 100;
+    const projOver = C.proj != null && C.proj > C.keret ? C.proj - C.keret : 0;
+    const aProj = C.proj != null ? C.proj + (elotte || 0) : null;
+    infoSec = `
+  <section>
+    <h2>Mi történik, ha túllépnéd a keretet?</h2>
+    <div class="info2">
+      <div class="icard">
+        <h3>KATA-keret (${ft(C.keret)})</h3>
+        <ul>
+          <li><b>Nem esel ki a KATA-ból</b>, a keret túllépése miatt nem szűnik meg a kisadózói státuszod.</li>
+          <li>A keret feletti bevétel után <b>40% különadót</b> kell fizetni: minden 100 000 Ft túllépés 40 000 Ft adó.</li>
+          <li>A különadót a következő év <b>február 25-éig</b> kell bevallani és befizetni (a ${+d.year}. évit ${+d.year+1}. február 25-ig). A bevallást mi készítjük el.</li>
+          <li>A havi ${ft(d.havi_ado)} tételes adót ettől függetlenül tovább kell fizetni.</li>
+          <li>Ha a KATA év közben megszűnik, a különadót a megszűnéstől számított 30 napon belül kell befizetni.</li>
+        </ul>
+        ${C.used > C.keret ? `<p class="calc warn">Eddig ${ft(C.used - C.keret)} a túllépés, ez <b>${ft((C.used - C.keret)*0.4)}</b> különadó.</p>`
+          : projOver ? `<p class="calc warn">Ha az eddigi ütemben folytatod, kb. ${ft(projOver)}-tal lépheted túl a keretet. Ez körülbelül <b>${ft(projOver*0.4)}</b> különadó lenne ${+d.year+1}. február 25-ig.</p>`
+          : `<p class="calc">Az eddigi ütem alapján a keret alatt maradsz.</p>`}
+      </div>
+      <div class="icard">
+        <h3>Alanyi ÁFA-mentesség (${ft(AH)})</h3>
+        <ul>
+          <li>Amíg a ${+d.year}. évi bevételed nem éri el a ${ft(AH)}-ot, nem kell áfát felszámolnod a fuvarokra.</li>
+          <li>Ez a határ <b>az egész naptári évre</b> szól: a KATA előtti ${+d.year}. évi vállalkozói bevételed is beleszámít. (Ha a vállalkozásodat év közben kezdted, a határ időarányosan kisebb.)</li>
+          <li>Ha túllépnéd, <b>már a túllépést okozó fuvartól</b> áfakörös leszel: 27% áfát kell fizetni. Mivel az árak nem változnak, ez a bevételed kb. 21%-a (27/127).</li>
+          <li>Ilyenkor 15 napon belül be kell jelenteni a NAV-nak, és áfabevallást kell beadni. Az alanyi mentességet utána csak a következő években lehet újra választani.</li>
+          <li>A Bolt-jutalék utáni fordított áfa ettől független, azt most is fizetned kell.</li>
+        </ul>
+        <div class="meter mini"><div class="top"><span class="t">${pc(aPct)}</span><span class="num">${ft(aUsed)} / ${ft(AH)}</span></div>
+        <div class="bar"><i class="${aPct>=100?"over":""}" style="width:${Math.min(aPct,100)}%"></i></div></div>
+        ${!elotteOk ? `<p class="calc">A KATA előtti, ${hdLong(d.kata_kezdet)} előtti ${+d.year}. évi bevételedet még rögzítjük, ezért az ÁFA-határhoz mért összeg egyelőre <b>csak a katás időszakot</b> tartalmazza.</p>`
+          : aPct >= 100 ? `<p class="calc warn"><b>Elérted az ÁFA-mentességi határt.</b> Kérlek, azonnal keress minket.</p>`
+          : aProj != null && aProj >= AH ? `<p class="calc warn">Az eddigi ütemben év végéig elérheted a határt. Keress minket, mielőtt túllépnéd!</p>`
+          : `<p class="calc">Még ${ft(AH - aUsed)} fér bele az év végéig.</p>`}
+      </div>
+    </div>
+    <p class="lead" style="margin-top:10px">Ha úgy látod, hogy közeledsz valamelyik határhoz, szólj időben, és átbeszéljük a lehetőségeket.</p>
+  </section>`;
+  }
   const B = d.bolt || [], RC = d.forditott_afa_kulcs || 0.27;
   const rcDue = ym => { const [y,m] = ym.split("-").map(Number); const ny = m===12?y+1:y, nm = m===12?1:m+1; return `${ny}-${String(nm).padStart(2,"0")}-20`; };
   const rcNext = B.map(b=>({...b, afa: Math.round(b.jutalek*RC), due: rcDue(b.ho)})).filter(b=>b.due >= d.asOf).sort((a,b)=>a.due<b.due?-1:1)[0];
@@ -362,6 +414,7 @@ function render(d, app){
     <div class="bar"><i class="${meterCls}" style="width:${Math.min(C.pct,100)}%"></i></div>
     <p>${d.kata_honapok<12?`Mivel nem az egész évben vagy katás, a 18 millió Ft-os éves keretnek csak a katás hónapokra eső része illet meg: havonta 1,5 millió Ft, a megkezdett hónap is egésznek számít. `:""}A keret feletti bevétel után 40%-os különadót kell fizetni, ezért érdemes figyelni, hogy hol tartasz.</p></div>
   </section>
+  ${infoSec}
   <section>
     <h2>Havi bevétel</h2>
     <div class="chart">${barChart(d, C)}</div>

@@ -145,6 +145,14 @@ td.miss{color:var(--muted);font-family:var(--f-body);font-size:13px}
 .warnbox{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:8px;border-left:4px solid var(--warn);background:var(--warn-soft)}
 .warnbox b{color:var(--warn)}
 .infobox{padding:12px 16px;border-radius:8px;background:var(--accent-soft);font-size:14px}
+.info2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.info2{grid-template-columns:1fr}}
+.icard{border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px}
+.icard h3{margin:0 0 8px;font-size:15px}
+.icard ul{margin:0 0 10px;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.icard .calc{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:var(--accent-soft)}
+.icard .calc.warn{background:var(--warn-soft);border-left:3px solid var(--warn)}
+.meter.mini .top{font-size:13px}
 tr.mr td{font-size:13px}
 tr.mr td.lbl{white-space:normal;min-width:220px}
 @media (max-width:560px){tr.mr td.lbl{min-width:0}th,td{padding:9px 8px}}
@@ -186,7 +194,7 @@ table.vv tr.priv td{background:var(--bg)}
 </div>
 <main id="app" class="wrap" hidden></main>
 <script>
-const PAYLOAD = {"salt": "PT5G9kYdsmOYCOoYfofwwA==", "iv": "jN2rRwr3yJ8HpWtE", "iter": 600000, "ct": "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"};
+const PAYLOAD = {"salt": "SDURcIdJv0YSo9uHSWtWUw==", "iv": "yWuo2KKvJXP+0vJr", "iter": 600000, "ct": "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"};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -322,6 +330,50 @@ function render(d, app){
     <tfoot><tr><td class="lbl" id="vfootl"></td><td id="vfoot"></td><td class="hide-n" id="vfootp"></td></tr></tfoot></table></div>
     ${Math.abs(vTot - C.used) > 1 ? `<p class="lead" style="margin-top:10px">A ${ft(C.used - vTot)} különbözet kézzel rögzített havi összegekből jön, ezeknél nincs vevőnkénti bontás.</p>` : ""}
   </section>` : "";
+  // tájékoztató: mi jár a KATA-keret és az alanyi ÁFA-mentességi határ túllépésével (ügyfelenként bekapcsolható)
+  let infoSec = "";
+  if (d.tajekoztato) {
+    const AH = d.afa_hatar || 20000000, elotte = d.afa_elotte, elotteOk = elotte != null || !C.st;
+    const aUsed = C.used + (elotte || 0), aPct = aUsed / AH * 100;
+    const projOver = C.proj != null && C.proj > C.keret ? C.proj - C.keret : 0;
+    const aProj = C.proj != null ? C.proj + (elotte || 0) : null;
+    infoSec = `
+  <section>
+    <h2>Mi történik, ha túllépnéd a keretet?</h2>
+    <div class="info2">
+      <div class="icard">
+        <h3>KATA-keret (${ft(C.keret)})</h3>
+        <ul>
+          <li><b>Nem esel ki a KATA-ból</b>, a keret túllépése miatt nem szűnik meg a kisadózói státuszod.</li>
+          <li>A keret feletti bevétel után <b>40% különadót</b> kell fizetni: minden 100 000 Ft túllépés 40 000 Ft adó.</li>
+          <li>A különadót a következő év <b>február 25-éig</b> kell bevallani és befizetni (a ${+d.year}. évit ${+d.year+1}. február 25-ig). A bevallást mi készítjük el.</li>
+          <li>A havi ${ft(d.havi_ado)} tételes adót ettől függetlenül tovább kell fizetni.</li>
+          <li>Ha a KATA év közben megszűnik, a különadót a megszűnéstől számított 30 napon belül kell befizetni.</li>
+        </ul>
+        ${C.used > C.keret ? `<p class="calc warn">Eddig ${ft(C.used - C.keret)} a túllépés, ez <b>${ft((C.used - C.keret)*0.4)}</b> különadó.</p>`
+          : projOver ? `<p class="calc warn">Ha az eddigi ütemben folytatod, kb. ${ft(projOver)}-tal lépheted túl a keretet. Ez körülbelül <b>${ft(projOver*0.4)}</b> különadó lenne ${+d.year+1}. február 25-ig.</p>`
+          : `<p class="calc">Az eddigi ütem alapján a keret alatt maradsz.</p>`}
+      </div>
+      <div class="icard">
+        <h3>Alanyi ÁFA-mentesség (${ft(AH)})</h3>
+        <ul>
+          <li>Amíg a ${+d.year}. évi bevételed nem éri el a ${ft(AH)}-ot, nem kell áfát felszámolnod a fuvarokra.</li>
+          <li>Ez a határ <b>az egész naptári évre</b> szól: a KATA előtti ${+d.year}. évi vállalkozói bevételed is beleszámít. (Ha a vállalkozásodat év közben kezdted, a határ időarányosan kisebb.)</li>
+          <li>Ha túllépnéd, <b>már a túllépést okozó fuvartól</b> áfakörös leszel: 27% áfát kell fizetni. Mivel az árak nem változnak, ez a bevételed kb. 21%-a (27/127).</li>
+          <li>Ilyenkor 15 napon belül be kell jelenteni a NAV-nak, és áfabevallást kell beadni. Az alanyi mentességet utána csak a következő években lehet újra választani.</li>
+          <li>A Bolt-jutalék utáni fordított áfa ettől független, azt most is fizetned kell.</li>
+        </ul>
+        <div class="meter mini"><div class="top"><span class="t">${pc(aPct)}</span><span class="num">${ft(aUsed)} / ${ft(AH)}</span></div>
+        <div class="bar"><i class="${aPct>=100?"over":""}" style="width:${Math.min(aPct,100)}%"></i></div></div>
+        ${!elotteOk ? `<p class="calc">A KATA előtti, ${hdLong(d.kata_kezdet)} előtti ${+d.year}. évi bevételedet még rögzítjük, ezért az ÁFA-határhoz mért összeg egyelőre <b>csak a katás időszakot</b> tartalmazza.</p>`
+          : aPct >= 100 ? `<p class="calc warn"><b>Elérted az ÁFA-mentességi határt.</b> Kérlek, azonnal keress minket.</p>`
+          : aProj != null && aProj >= AH ? `<p class="calc warn">Az eddigi ütemben év végéig elérheted a határt. Keress minket, mielőtt túllépnéd!</p>`
+          : `<p class="calc">Még ${ft(AH - aUsed)} fér bele az év végéig.</p>`}
+      </div>
+    </div>
+    <p class="lead" style="margin-top:10px">Ha úgy látod, hogy közeledsz valamelyik határhoz, szólj időben, és átbeszéljük a lehetőségeket.</p>
+  </section>`;
+  }
   const B = d.bolt || [], RC = d.forditott_afa_kulcs || 0.27;
   const rcDue = ym => { const [y,m] = ym.split("-").map(Number); const ny = m===12?y+1:y, nm = m===12?1:m+1; return `${ny}-${String(nm).padStart(2,"0")}-20`; };
   const rcNext = B.map(b=>({...b, afa: Math.round(b.jutalek*RC), due: rcDue(b.ho)})).filter(b=>b.due >= d.asOf).sort((a,b)=>a.due<b.due?-1:1)[0];
@@ -362,6 +414,7 @@ function render(d, app){
     <div class="bar"><i class="${meterCls}" style="width:${Math.min(C.pct,100)}%"></i></div>
     <p>${d.kata_honapok<12?`Mivel nem az egész évben vagy katás, a 18 millió Ft-os éves keretnek csak a katás hónapokra eső része illet meg: havonta 1,5 millió Ft, a megkezdett hónap is egésznek számít. `:""}A keret feletti bevétel után 40%-os különadót kell fizetni, ezért érdemes figyelni, hogy hol tartasz.</p></div>
   </section>
+  ${infoSec}
   <section>
     <h2>Havi bevétel</h2>
     <div class="chart">${barChart(d, C)}</div>
