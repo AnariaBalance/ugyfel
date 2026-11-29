@@ -153,6 +153,8 @@ tr.mr.sz td.lbl small{color:var(--ink-2)}
 td.lbl .qx{font-size:14px}
 .split{display:flex;flex-wrap:wrap;gap:4px 14px}
 table.vv td.lbl{white-space:normal;min-width:180px}
+table.wide .hide-w{display:none}
+@media (max-width:560px){table.bolt th,table.bolt td{padding:9px 6px;font-size:13px}}
 table.vv td.lbl small{display:block}
 table.vv tr.priv td{background:var(--bg)}
 .more{margin-top:10px;font:inherit;font-size:13.5px;font-weight:600;background:none;border:0;padding:0;color:var(--accent);cursor:pointer}
@@ -174,7 +176,7 @@ table.vv tr.priv td{background:var(--bg)}
 </div>
 <main id="app" class="wrap" hidden></main>
 <script>
-const PAYLOAD = {"salt": "SG++SKvg/+nKFv4m44MYpQ==", "iv": "MDy1bqhjk7Tbi0vs", "iter": 600000, "ct": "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"};
+const PAYLOAD = {"salt": "WRTukPSrDt/HGThEQVIkhw==", "iv": "T5bNDU+8njQavZ7I", "iter": 600000, "ct": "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"};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -262,29 +264,34 @@ function render(d, app){
   const proj = C.proj != null ? `<div class="tile"><span class="k">Várható éves bevétel</span><span class="v">${ft(C.proj)}</span><span class="h">ha az eddigi ütemben folytatódik</span></div>` : "";
   const T = d.tetelek || [], isPg = T.some(t=>t.t==="pg");
   const nyLbl = isPg ? "Pénztárgép" : "Nyugta";
-  const SRC = {ny:"Nyugtaprogram (napi összesítő)", pg:"Pénztárgép (napi zárás)", tomb:"Nyugtatömb", sz:"Számla"};
+  const SRC = {ny:"Nyugtaprogram (napi összesítő)", pg:"Pénztárgép (napi zárás)", tomb:"Nyugtatömb", sz:"Számla", lem:"Bolt lemondási díjak (havi összesen)", bor:"Borravalók (havi összesen)"};
   const FIZ = {transfer:"átutalás", card:"bankkártya", cash:"készpénz"};
   const WD = ["vas.","hétfő","kedd","szerda","csüt.","péntek","szomb."];
   const dLbl = s => { const dt = new Date(s+"T12:00:00"); return `${HU_M[+s.slice(5,7)-1]} ${+s.slice(8,10)}. <small>${WD[dt.getDay()]}</small>`; };
-  const part = (i, sz) => T.filter(t=>+t.d.slice(5,7)-1===i && (sz ? t.t==="sz" : t.t!=="sz")).reduce((a,t)=>a+t.o,0);
-  const totNy = T.filter(t=>t.t!=="sz").reduce((a,t)=>a+t.o,0), totSz = T.filter(t=>t.t==="sz").reduce((a,t)=>a+t.o,0);
-  const splitOk = Math.abs(totNy + totSz - C.used) < 1;
-  const sp = totSz > 0;   // csak akkor bontunk oszlopokra, ha van számlás bevétel
+  // forrásoszlopok: nyugta/pénztárgép, számla, lemondási díj, borravaló – csak amelyikben van adat
+  const grp = t => t.t==="sz" ? "sz" : t.t==="lem" ? "lem" : t.t==="bor" ? "bor" : "ny";
+  const COLS = [["ny",nyLbl],["sz","Számla"],["lem","Lemondási díj"],["bor","Borravaló"]].filter(([g])=>T.some(t=>grp(t)===g && t.o));
+  const sum = (f) => T.filter(f).reduce((a,t)=>a+t.o,0);
+  const totNy = sum(t=>grp(t)==="ny"), totSz = sum(t=>grp(t)==="sz"), totLem = sum(t=>grp(t)==="lem"), totBor = sum(t=>grp(t)==="bor");
+  const splitOk = Math.abs(totNy + totSz + totLem + totBor - C.used) < 1;
+  const sp = COLS.length > 1;   // csak akkor bontunk oszlopokra, ha egynél több forrás van
+  const nc = sp ? COLS.length + 3 : 3;
   const rows = d.months.map((v,i)=>{ if ((i >= C.asM || i < C.st) && v == null) return "";
     const mt = T.filter(t=>+t.d.slice(5,7)-1===i && (t.o || t.n));
-    const pNy = part(i,false), pSz = part(i,true), ok = v != null && Math.abs(pNy + pSz - v) < 1;
+    const parts = COLS.map(([g])=>mt.filter(t=>grp(t)===g).reduce((a,t)=>a+t.o,0));
+    const ok = v != null && Math.abs(parts.reduce((a,x)=>a+x,0) - v) < 1;
     const name = `${HU_MF[i]}${i===C.asM-1?" <small>folyamatban</small>":""}`;
     const lbl = mt.length ? `<button class="qx" aria-expanded="false" data-m="${i}">${HU_MF[i]}</button>${i===C.asM-1?" <small>folyamatban</small>":""}` : name;
-    const head = `<tr><td class="lbl">${lbl}</td>${v==null?`<td class="miss" colspan="${sp?5:3}">még nincs rögzítve</td>`:`${sp?`<td>${ok?ft(pNy):"–"}</td><td>${ok?(pSz?ft(pSz):"–"):"–"}</td>`:""}<td><b>${ft(v)}</b></td><td class="hide-n">${ft(C.cumul[i])}</td><td class="hide-n">${pc(C.cumul[i]/C.keret*100)}</td>`}</tr>`;
+    const head = `<tr><td class="lbl">${lbl}</td>${v==null?`<td class="miss" colspan="${nc-1}">még nincs rögzítve</td>`:`${sp?parts.map(x=>`<td>${ok&&x?ft(x):"–"}</td>`).join(""):""}<td><b>${ft(v)}</b></td><td class="hide-n hide-w">${ft(C.cumul[i])}</td><td class="hide-n hide-w">${pc(C.cumul[i]/C.keret*100)}</td>`}</tr>`;
     const det = mt.map(t=>{ const desc = t.t==="sz" ? `${esc(t.sz)} · ${esc(t.v)}${t.f?` · ${FIZ[t.f]||esc(t.f)}`:""}` : `${SRC[t.t]}${t.n?` · ${t.n} nyugta`:""}`;
-      return `<tr class="mr${t.t==="sz"?" sz":""}" data-m="${i}" hidden><td class="lbl">${dLbl(t.d)}<small>${t.t==="sz"?"Számla: ":""}${desc}</small></td>${sp?`<td>${t.t!=="sz"?ft(t.o):""}</td><td>${t.t==="sz"?ft(t.o):""}</td><td></td>`:`<td>${ft(t.o)}</td>`}<td class="hide-n"></td><td class="hide-n"></td></tr>`; }).join("");
+      return `<tr class="mr${t.t==="sz"?" sz":""}" data-m="${i}" hidden><td class="lbl">${dLbl(t.d)}<small>${t.t==="sz"?"Számla: ":""}${desc}</small></td>${sp?COLS.map(([g])=>`<td>${grp(t)===g?ft(t.o):""}</td>`).join("")+"<td></td>":`<td>${ft(t.o)}</td>`}<td class="hide-n hide-w"></td><td class="hide-n hide-w"></td></tr>`; }).join("");
     return head + det; }).join("");
   // vevőnkénti összesítés: számlák vevőnként, a nyugtás/pénztárgépes forgalom magánszemélyeknek
   const byV = {};
   T.filter(t=>t.t==="sz").forEach(t=>{ const k=(t.v||"ismeretlen vevő").trim(); const e=byV[k]||(byV[k]={n:0,o:0,last:""}); e.n++; e.o+=t.o; if (t.d>e.last) e.last=t.d; });
   const vl = Object.entries(byV).sort((a,b)=>b[1].o-a[1].o);
-  const privO = T.filter(t=>t.t!=="sz").reduce((a,t)=>a+t.o,0), privN = T.filter(t=>t.t!=="sz").reduce((a,t)=>a+(t.n||0),0);
-  const vTot = privO + totSz;
+  const privO = totNy, privN = T.filter(t=>grp(t)==="ny").reduce((a,t)=>a+(t.n||0),0);
+  const vTot = privO + totSz + totLem + totBor;
   const share = o => vTot ? pc(o/vTot*100) : "–";
   const vRow = ([k,e],i) => `<tr${i>=10?' class="vx" hidden':""}><td class="lbl">${esc(k)}<small>${e.n} számla · utolsó: ${hdLong(e.last)}</small></td><td>${ft(e.o)}</td><td class="hide-n">${share(e.o)}</td></tr>`;
   const vevok = vTot ? `
@@ -293,10 +300,23 @@ function render(d, app){
     <p class="lead">${vl.length ? `Kiállított számláid vevőnként összesítve${privO?`, mellette a ${isPg?"pénztárgépes":"nyugtás"} forgalmad, ami magánszemélyektől származik`:""}.` : `Idén minden bevételed ${isPg?"pénztárgépes":"nyugtás"} forgalom magánszemélyektől; számlát ${d.year}-ban még nem állítottál ki.`}</p>
     <div class="tbl"><table class="vv"><thead><tr><th>Vevő</th><th>Bevétel</th><th class="hide-n">Arány</th></tr></thead><tbody>
       ${privO?`<tr class="priv"><td class="lbl">Magánszemélyek<small>${isPg?"pénztárgép":"nyugta"}${privN?` · ${nf(privN)} nyugta`:""}</small></td><td>${ft(privO)}</td><td class="hide-n">${share(privO)}</td></tr>`:""}
+      ${totLem?`<tr class="priv"><td class="lbl">Bolt – lemondási díjak<small>havonta egy összegben</small></td><td>${ft(totLem)}</td><td class="hide-n">${share(totLem)}</td></tr>`:""}
+      ${totBor?`<tr class="priv"><td class="lbl">Borravalók<small>havonta egy összegben</small></td><td>${ft(totBor)}</td><td class="hide-n">${share(totBor)}</td></tr>`:""}
       ${vl.map(vRow).join("")}
     </tbody><tfoot><tr><td class="lbl">Összesen${vl.length?` <small>${vl.length} vevő</small>`:""}</td><td>${ft(vTot)}</td><td class="hide-n">100%</td></tr></tfoot></table></div>
     ${Math.abs(vTot - C.used) > 1 ? `<p class="lead" style="margin-top:10px">A ${ft(C.used - vTot)} különbözet kézzel rögzített havi összegekből jön, ezeknél nincs vevőnkénti bontás.</p>` : ""}
     ${vl.length>10?`<button class="more" id="vmore" aria-expanded="false">Mind a ${vl.length} vevő mutatása</button>`:""}
+  </section>` : "";
+  const B = d.bolt || [], RC = d.forditott_afa_kulcs || 0.27;
+  const rcDue = ym => { const [y,m] = ym.split("-").map(Number); const ny = m===12?y+1:y, nm = m===12?1:m+1; return `${ny}-${String(nm).padStart(2,"0")}-20`; };
+  const rcNext = B.map(b=>({...b, afa: Math.round(b.jutalek*RC), due: rcDue(b.ho)})).filter(b=>b.due >= d.asOf).sort((a,b)=>a.due<b.due?-1:1)[0];
+  const boltSec = B.length ? `
+  <section>
+    <h2>Bolt-jutalék és fordított ÁFA</h2>
+    <p class="lead">A Bolt (Észtország) havi rendszerhasználati díja után neked kell megfizetned a ${Math.round(RC*100)}%-os áfát (fordított adózás). Ez költség, a KATA-bevételedet nem csökkenti és nem is növeli.</p>
+    <div class="tbl"><table class="bolt"><thead><tr><th>Hónap</th><th class="hide-n">Bolt-számla</th><th>Jutalék</th><th>Ford. ÁFA</th><th>Határidő</th></tr></thead><tbody>
+      ${B.map(b=>`<tr><td class="lbl">${HU_MF[+b.ho.slice(5,7)-1]}</td><td class="hide-n">${esc(b.szamla||"")}</td><td>${ft(b.jutalek)}</td><td><b>${ft(Math.round(b.jutalek*RC))}</b></td><td>${HU_M[+rcDue(b.ho).slice(5,7)-1]} ${+rcDue(b.ho).slice(8,10)}.</td></tr>`).join("")}
+    </tbody><tfoot><tr><td class="lbl">Összesen</td><td class="hide-n"></td><td>${ft(B.reduce((a,b)=>a+b.jutalek,0))}</td><td>${ft(B.reduce((a,b)=>a+Math.round(b.jutalek*RC),0))}</td><td></td></tr></tfoot></table></div>
   </section>` : "";
   app.innerHTML = `
   <header>
@@ -311,10 +331,10 @@ function render(d, app){
     <span class="lbl">Következő KATA-befizetés · ${HU_MF[taxM]}i tételes adó</span>
     <span class="date">${dueY}. ${HU_MF[dueM]} 12.</span>
     <span class="amt">${ft(d.havi_ado)}</span>
-    <p class="det">A tételes adó havonta fix összeg, nem függ a bevételtől. Ha a 12-e nem munkanap, a következő munkanap a határidő.</p>
+    <p class="det">A tételes adó havonta fix összeg, nem függ a bevételtől. Ha a 12-e nem munkanap, a következő munkanap a határidő.${rcNext?`<br><b>Fordított ÁFA a Bolt ${HU_MF[+rcNext.ho.slice(5,7)-1]}i jutaléka után: ${ft(rcNext.afa)}, határidő: ${hdLong(rcNext.due)}.</b>`:""}</p>
   </section>
   <section class="tiles" aria-label="Összesítés">
-    <div class="tile"><span class="k">Bevétel ${d.year}-ban eddig</span><span class="v">${ft(C.used)}</span><span class="h">${C.missing.length?"a már rögzített hónapokból":C.st?`${hdLong(d.kata_kezdet)} óta`:"január 1-jétől"}${splitOk?`<br>${nyLbl.toLowerCase()}: ${ft(totNy)} · számla: ${ft(totSz)}`:""}</span></div>
+    <div class="tile"><span class="k">Bevétel ${d.year}-ban eddig</span><span class="v">${ft(C.used)}</span><span class="h">${C.missing.length?"a már rögzített hónapokból":C.st?`${hdLong(d.kata_kezdet)} óta`:"január 1-jétől"}${splitOk&&sp?`<br>${COLS.map(([g,l])=>`${l.toLowerCase()}: ${ft({ny:totNy,sz:totSz,lem:totLem,bor:totBor}[g])}`).join(" · ")}`:""}</span></div>
     <div class="tile"><span class="k">Éves KATA-keret</span><span class="v">${ft(C.keret)}</span><span class="h">${d.kata_honapok<12?`${d.kata_honapok} katás hónap × 1,5 millió Ft${d.kata_kezdet?` (${hdLong(d.kata_kezdet)} óta katás)`:""}`:"havonta 1,5 millió Ft"}</span></div>
     <div class="tile"><span class="k">Még felhasználható</span><span class="v">${ft(Math.max(C.left,0))}</span><span class="h">az év végéig</span></div>
     ${proj}
@@ -336,11 +356,12 @@ function render(d, app){
   </section>
   <section>
     <h2>Havi bontás</h2>
-    <p class="lead">Kattints egy hónapra a napi bontáshoz.${sp?` A ${nyLbl.toLowerCase()}es bevétel a ${isPg?"pénztárgép napi zárásaiból":"nyugtákból"}, a számlás bevétel a kiállított számláidból jön (a teljesítés napján).`:""}</p>
-    <div class="tbl"><table><thead><tr><th>Hónap</th>${sp?`<th>${nyLbl}</th><th>Számla</th>`:""}<th>Havi bevétel</th><th class="hide-n">Év elejétől</th><th class="hide-n">Keretből</th></tr></thead><tbody>${rows}</tbody>
-    <tfoot><tr><td class="lbl">Összesen</td>${sp?`<td>${splitOk?ft(totNy):""}</td><td>${splitOk?ft(totSz):""}</td>`:""}<td>${ft(C.used)}</td><td class="hide-n"></td><td class="hide-n">${pc(C.pct)}</td></tr></tfoot></table></div>
+    <p class="lead">Kattints egy hónapra a napi bontáshoz.${sp?` A ${nyLbl.toLowerCase()}es bevétel a ${isPg?"pénztárgép napi zárásaiból":"nyugtákból"}${totSz?", a számlás bevétel a kiállított számláidból (a teljesítés napján)":""}${totLem||totBor?", a Bolt lemondási díjai és a borravalók havonta egy összegben, a hónap utolsó napján":""} szerepelnek.`:""}</p>
+    <div class="tbl"><table class="${COLS.length>2?"wide":""}"><thead><tr><th>Hónap</th>${sp?COLS.map(([,l])=>`<th>${l}</th>`).join(""):""}<th>Havi bevétel</th><th class="hide-n hide-w">Év elejétől</th><th class="hide-n hide-w">Keretből</th></tr></thead><tbody>${rows}</tbody>
+    <tfoot><tr><td class="lbl">Összesen</td>${sp?COLS.map(([g])=>`<td>${splitOk?ft({ny:totNy,sz:totSz,lem:totLem,bor:totBor}[g]):""}</td>`).join(""):""}<td>${ft(C.used)}</td><td class="hide-n hide-w"></td><td class="hide-n hide-w">${pc(C.pct)}</td></tr></tfoot></table></div>
   </section>
   ${vevok}
+  ${boltSec}
   <footer class="foot">
     <p><strong>Honnan származnak az adatok?</strong> A NAV-hoz beküldött adatokból (napi nyugta-összesítők, pénztárgép-zárások, számlák), illetve a könyvelésből. Ha valamelyik összeg nem stimmel, szólj nekünk.</p>
     <p><strong>Fontos KATA-szabály:</strong> katásként csak magánszemélynek számlázhatsz (kivéve a taxisokat). Ha cégnek vagy egyéni vállalkozónak állítanál ki számlát, előtte keress minket.</p>

@@ -153,6 +153,8 @@ tr.mr.sz td.lbl small{color:var(--ink-2)}
 td.lbl .qx{font-size:14px}
 .split{display:flex;flex-wrap:wrap;gap:4px 14px}
 table.vv td.lbl{white-space:normal;min-width:180px}
+table.wide .hide-w{display:none}
+@media (max-width:560px){table.bolt th,table.bolt td{padding:9px 6px;font-size:13px}}
 table.vv td.lbl small{display:block}
 table.vv tr.priv td{background:var(--bg)}
 .more{margin-top:10px;font:inherit;font-size:13.5px;font-weight:600;background:none;border:0;padding:0;color:var(--accent);cursor:pointer}
@@ -174,7 +176,7 @@ table.vv tr.priv td{background:var(--bg)}
 </div>
 <main id="app" class="wrap" hidden></main>
 <script>
-const PAYLOAD = {"salt": "czXQQZTT9RiPT9hYvAoLUQ==", "iv": "ljpUd0yxa9uyMLyD", "iter": 600000, "ct": "8kcgMlAa0BJNHOX69mk4Y92y+luqUA85rrvGDV6uRAMncwS83Dvk5LUpIyMukNQXKyt6e0I9hWjD0/Ov1n3yyqm/FueQTqvkyS8xz0Fhb0Ssf1ofVG9c1iPQPq8tD1kFC3zLtdDvSWPLyxU/+gqj/XUi7hypDKbKQvVXP9EtkR7jtI6I/PS3Kdz5twTqu3QNWQ/j6A+GFiO6HASvftXpEIfnjrlL75S+WBgmYLuo/E0x9+YAM0i1l0EnZ83OgJ8W3sAa8WZI7m9IH7AkB2wZlnFLG5rv4pWqTCyCD97I6wxp8bVxQRJUzs0ba1lR8gGisrkkTYvYW5X2kfVdNIiHH1cab7DZSb/pz7tpTKuRCGiQQ/yidEJS3A2XF1HqNVfdDvtzBaMxsZh3UDPJPwYmWuWuxMcT51ufR/MWcS6XaJNUmuw/Voe8L8J+A+S8aMWS3CAsO+mODDKN+cGsV9sZ5nzDV5iLSDUDxqwcc6BVR1m2toimIFHW8PS7aUgeyXamKD7BjoihpptQORRNSeDK+M0CZTSke/1Dc98X4dEpPivBVlKwLEJCOo2KzvXrYKnKF7dAi0L3MUvxJaorsXHsuLjDNJwCJpx76v9z/ZqOKLKVKTKhRKOwAQmBoANODd3Wbhr33Hq9gMAHlOYqqUFH4lo/D6P7rrqo49kJqTXRS79slJPF"};
+const PAYLOAD = {"salt": "4YoYd11L53se9+rExEc5Rg==", "iv": "OtyiYJAuHw+rzHIr", "iter": 600000, "ct": "6Z5wG9eu5dfuzzvrSwVHOfmpVDX0U3ss2LmD4WTgG/vIuV8xO28AmQtywMXr3jcr2POV8cctZU9VFrDT/a7O1G2Q984gYP+YWnLSZpDi5kmBbkNiBRGeg3r904OLvQ5QTN8A1G20Uh9px6mIvwEksw4+5gWNYUEMkG3M1AskhwDvijJwwiPlhXbf79hRK4uNvymAG9lzIel317qJNwjF8v9uKdqGP9+R81qVAy5Ibf36gTTBCKRiAnz+baTlX9hgogq2PDC/KjyIoLsdmGhPCWYlneuwbGmlFfHAiO1oQMAtjrC9+FyZxzkA7r+be15Ohr4dHkrgyFmQ6ftVvWw669NEoEraNNOxd4ov3cKmfKQankSBdV7Jg/0WPzM2A60139TZJoU1FgmXBSpoS/kbliXA/PnfhOOILG4jSh3FNShRdtHIBwiMwkIe9sK13qeQ1MpZIP7HV1qMXHFYp2ZJjJBgCFt5cu5f2DrM4GiPc+apWF9grugPACokz8iDpGEU4nV1lTlCLNlRvxuIsuPqT3i9XrpDLC5SXJkgMkUkEsZsc0VOskWWt9oai67owHdfbjLJCTcDE3EcnDnkdYE08tB6RE2r9x9XZfRbWNfw2xcQ+QdliXPBX+8rjMlUP7Il/EIFEHezijp9zG2W8y//Q6IE9L4ef0usZtVjoHP1OQreOfZgU3YC47MgH/94eLw3s00kBkInVQVVpPVvW0ihf2kuFmfORlDGCwpYRLg="};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -262,29 +264,34 @@ function render(d, app){
   const proj = C.proj != null ? `<div class="tile"><span class="k">Várható éves bevétel</span><span class="v">${ft(C.proj)}</span><span class="h">ha az eddigi ütemben folytatódik</span></div>` : "";
   const T = d.tetelek || [], isPg = T.some(t=>t.t==="pg");
   const nyLbl = isPg ? "Pénztárgép" : "Nyugta";
-  const SRC = {ny:"Nyugtaprogram (napi összesítő)", pg:"Pénztárgép (napi zárás)", tomb:"Nyugtatömb", sz:"Számla"};
+  const SRC = {ny:"Nyugtaprogram (napi összesítő)", pg:"Pénztárgép (napi zárás)", tomb:"Nyugtatömb", sz:"Számla", lem:"Bolt lemondási díjak (havi összesen)", bor:"Borravalók (havi összesen)"};
   const FIZ = {transfer:"átutalás", card:"bankkártya", cash:"készpénz"};
   const WD = ["vas.","hétfő","kedd","szerda","csüt.","péntek","szomb."];
   const dLbl = s => { const dt = new Date(s+"T12:00:00"); return `${HU_M[+s.slice(5,7)-1]} ${+s.slice(8,10)}. <small>${WD[dt.getDay()]}</small>`; };
-  const part = (i, sz) => T.filter(t=>+t.d.slice(5,7)-1===i && (sz ? t.t==="sz" : t.t!=="sz")).reduce((a,t)=>a+t.o,0);
-  const totNy = T.filter(t=>t.t!=="sz").reduce((a,t)=>a+t.o,0), totSz = T.filter(t=>t.t==="sz").reduce((a,t)=>a+t.o,0);
-  const splitOk = Math.abs(totNy + totSz - C.used) < 1;
-  const sp = totSz > 0;   // csak akkor bontunk oszlopokra, ha van számlás bevétel
+  // forrásoszlopok: nyugta/pénztárgép, számla, lemondási díj, borravaló – csak amelyikben van adat
+  const grp = t => t.t==="sz" ? "sz" : t.t==="lem" ? "lem" : t.t==="bor" ? "bor" : "ny";
+  const COLS = [["ny",nyLbl],["sz","Számla"],["lem","Lemondási díj"],["bor","Borravaló"]].filter(([g])=>T.some(t=>grp(t)===g && t.o));
+  const sum = (f) => T.filter(f).reduce((a,t)=>a+t.o,0);
+  const totNy = sum(t=>grp(t)==="ny"), totSz = sum(t=>grp(t)==="sz"), totLem = sum(t=>grp(t)==="lem"), totBor = sum(t=>grp(t)==="bor");
+  const splitOk = Math.abs(totNy + totSz + totLem + totBor - C.used) < 1;
+  const sp = COLS.length > 1;   // csak akkor bontunk oszlopokra, ha egynél több forrás van
+  const nc = sp ? COLS.length + 3 : 3;
   const rows = d.months.map((v,i)=>{ if ((i >= C.asM || i < C.st) && v == null) return "";
     const mt = T.filter(t=>+t.d.slice(5,7)-1===i && (t.o || t.n));
-    const pNy = part(i,false), pSz = part(i,true), ok = v != null && Math.abs(pNy + pSz - v) < 1;
+    const parts = COLS.map(([g])=>mt.filter(t=>grp(t)===g).reduce((a,t)=>a+t.o,0));
+    const ok = v != null && Math.abs(parts.reduce((a,x)=>a+x,0) - v) < 1;
     const name = `${HU_MF[i]}${i===C.asM-1?" <small>folyamatban</small>":""}`;
     const lbl = mt.length ? `<button class="qx" aria-expanded="false" data-m="${i}">${HU_MF[i]}</button>${i===C.asM-1?" <small>folyamatban</small>":""}` : name;
-    const head = `<tr><td class="lbl">${lbl}</td>${v==null?`<td class="miss" colspan="${sp?5:3}">még nincs rögzítve</td>`:`${sp?`<td>${ok?ft(pNy):"–"}</td><td>${ok?(pSz?ft(pSz):"–"):"–"}</td>`:""}<td><b>${ft(v)}</b></td><td class="hide-n">${ft(C.cumul[i])}</td><td class="hide-n">${pc(C.cumul[i]/C.keret*100)}</td>`}</tr>`;
+    const head = `<tr><td class="lbl">${lbl}</td>${v==null?`<td class="miss" colspan="${nc-1}">még nincs rögzítve</td>`:`${sp?parts.map(x=>`<td>${ok&&x?ft(x):"–"}</td>`).join(""):""}<td><b>${ft(v)}</b></td><td class="hide-n hide-w">${ft(C.cumul[i])}</td><td class="hide-n hide-w">${pc(C.cumul[i]/C.keret*100)}</td>`}</tr>`;
     const det = mt.map(t=>{ const desc = t.t==="sz" ? `${esc(t.sz)} · ${esc(t.v)}${t.f?` · ${FIZ[t.f]||esc(t.f)}`:""}` : `${SRC[t.t]}${t.n?` · ${t.n} nyugta`:""}`;
-      return `<tr class="mr${t.t==="sz"?" sz":""}" data-m="${i}" hidden><td class="lbl">${dLbl(t.d)}<small>${t.t==="sz"?"Számla: ":""}${desc}</small></td>${sp?`<td>${t.t!=="sz"?ft(t.o):""}</td><td>${t.t==="sz"?ft(t.o):""}</td><td></td>`:`<td>${ft(t.o)}</td>`}<td class="hide-n"></td><td class="hide-n"></td></tr>`; }).join("");
+      return `<tr class="mr${t.t==="sz"?" sz":""}" data-m="${i}" hidden><td class="lbl">${dLbl(t.d)}<small>${t.t==="sz"?"Számla: ":""}${desc}</small></td>${sp?COLS.map(([g])=>`<td>${grp(t)===g?ft(t.o):""}</td>`).join("")+"<td></td>":`<td>${ft(t.o)}</td>`}<td class="hide-n hide-w"></td><td class="hide-n hide-w"></td></tr>`; }).join("");
     return head + det; }).join("");
   // vevőnkénti összesítés: számlák vevőnként, a nyugtás/pénztárgépes forgalom magánszemélyeknek
   const byV = {};
   T.filter(t=>t.t==="sz").forEach(t=>{ const k=(t.v||"ismeretlen vevő").trim(); const e=byV[k]||(byV[k]={n:0,o:0,last:""}); e.n++; e.o+=t.o; if (t.d>e.last) e.last=t.d; });
   const vl = Object.entries(byV).sort((a,b)=>b[1].o-a[1].o);
-  const privO = T.filter(t=>t.t!=="sz").reduce((a,t)=>a+t.o,0), privN = T.filter(t=>t.t!=="sz").reduce((a,t)=>a+(t.n||0),0);
-  const vTot = privO + totSz;
+  const privO = totNy, privN = T.filter(t=>grp(t)==="ny").reduce((a,t)=>a+(t.n||0),0);
+  const vTot = privO + totSz + totLem + totBor;
   const share = o => vTot ? pc(o/vTot*100) : "–";
   const vRow = ([k,e],i) => `<tr${i>=10?' class="vx" hidden':""}><td class="lbl">${esc(k)}<small>${e.n} számla · utolsó: ${hdLong(e.last)}</small></td><td>${ft(e.o)}</td><td class="hide-n">${share(e.o)}</td></tr>`;
   const vevok = vTot ? `
@@ -293,10 +300,23 @@ function render(d, app){
     <p class="lead">${vl.length ? `Kiállított számláid vevőnként összesítve${privO?`, mellette a ${isPg?"pénztárgépes":"nyugtás"} forgalmad, ami magánszemélyektől származik`:""}.` : `Idén minden bevételed ${isPg?"pénztárgépes":"nyugtás"} forgalom magánszemélyektől; számlát ${d.year}-ban még nem állítottál ki.`}</p>
     <div class="tbl"><table class="vv"><thead><tr><th>Vevő</th><th>Bevétel</th><th class="hide-n">Arány</th></tr></thead><tbody>
       ${privO?`<tr class="priv"><td class="lbl">Magánszemélyek<small>${isPg?"pénztárgép":"nyugta"}${privN?` · ${nf(privN)} nyugta`:""}</small></td><td>${ft(privO)}</td><td class="hide-n">${share(privO)}</td></tr>`:""}
+      ${totLem?`<tr class="priv"><td class="lbl">Bolt – lemondási díjak<small>havonta egy összegben</small></td><td>${ft(totLem)}</td><td class="hide-n">${share(totLem)}</td></tr>`:""}
+      ${totBor?`<tr class="priv"><td class="lbl">Borravalók<small>havonta egy összegben</small></td><td>${ft(totBor)}</td><td class="hide-n">${share(totBor)}</td></tr>`:""}
       ${vl.map(vRow).join("")}
     </tbody><tfoot><tr><td class="lbl">Összesen${vl.length?` <small>${vl.length} vevő</small>`:""}</td><td>${ft(vTot)}</td><td class="hide-n">100%</td></tr></tfoot></table></div>
     ${Math.abs(vTot - C.used) > 1 ? `<p class="lead" style="margin-top:10px">A ${ft(C.used - vTot)} különbözet kézzel rögzített havi összegekből jön, ezeknél nincs vevőnkénti bontás.</p>` : ""}
     ${vl.length>10?`<button class="more" id="vmore" aria-expanded="false">Mind a ${vl.length} vevő mutatása</button>`:""}
+  </section>` : "";
+  const B = d.bolt || [], RC = d.forditott_afa_kulcs || 0.27;
+  const rcDue = ym => { const [y,m] = ym.split("-").map(Number); const ny = m===12?y+1:y, nm = m===12?1:m+1; return `${ny}-${String(nm).padStart(2,"0")}-20`; };
+  const rcNext = B.map(b=>({...b, afa: Math.round(b.jutalek*RC), due: rcDue(b.ho)})).filter(b=>b.due >= d.asOf).sort((a,b)=>a.due<b.due?-1:1)[0];
+  const boltSec = B.length ? `
+  <section>
+    <h2>Bolt-jutalék és fordított ÁFA</h2>
+    <p class="lead">A Bolt (Észtország) havi rendszerhasználati díja után neked kell megfizetned a ${Math.round(RC*100)}%-os áfát (fordított adózás). Ez költség, a KATA-bevételedet nem csökkenti és nem is növeli.</p>
+    <div class="tbl"><table class="bolt"><thead><tr><th>Hónap</th><th class="hide-n">Bolt-számla</th><th>Jutalék</th><th>Ford. ÁFA</th><th>Határidő</th></tr></thead><tbody>
+      ${B.map(b=>`<tr><td class="lbl">${HU_MF[+b.ho.slice(5,7)-1]}</td><td class="hide-n">${esc(b.szamla||"")}</td><td>${ft(b.jutalek)}</td><td><b>${ft(Math.round(b.jutalek*RC))}</b></td><td>${HU_M[+rcDue(b.ho).slice(5,7)-1]} ${+rcDue(b.ho).slice(8,10)}.</td></tr>`).join("")}
+    </tbody><tfoot><tr><td class="lbl">Összesen</td><td class="hide-n"></td><td>${ft(B.reduce((a,b)=>a+b.jutalek,0))}</td><td>${ft(B.reduce((a,b)=>a+Math.round(b.jutalek*RC),0))}</td><td></td></tr></tfoot></table></div>
   </section>` : "";
   app.innerHTML = `
   <header>
@@ -311,10 +331,10 @@ function render(d, app){
     <span class="lbl">Következő KATA-befizetés · ${HU_MF[taxM]}i tételes adó</span>
     <span class="date">${dueY}. ${HU_MF[dueM]} 12.</span>
     <span class="amt">${ft(d.havi_ado)}</span>
-    <p class="det">A tételes adó havonta fix összeg, nem függ a bevételtől. Ha a 12-e nem munkanap, a következő munkanap a határidő.</p>
+    <p class="det">A tételes adó havonta fix összeg, nem függ a bevételtől. Ha a 12-e nem munkanap, a következő munkanap a határidő.${rcNext?`<br><b>Fordított ÁFA a Bolt ${HU_MF[+rcNext.ho.slice(5,7)-1]}i jutaléka után: ${ft(rcNext.afa)}, határidő: ${hdLong(rcNext.due)}.</b>`:""}</p>
   </section>
   <section class="tiles" aria-label="Összesítés">
-    <div class="tile"><span class="k">Bevétel ${d.year}-ban eddig</span><span class="v">${ft(C.used)}</span><span class="h">${C.missing.length?"a már rögzített hónapokból":C.st?`${hdLong(d.kata_kezdet)} óta`:"január 1-jétől"}${splitOk?`<br>${nyLbl.toLowerCase()}: ${ft(totNy)} · számla: ${ft(totSz)}`:""}</span></div>
+    <div class="tile"><span class="k">Bevétel ${d.year}-ban eddig</span><span class="v">${ft(C.used)}</span><span class="h">${C.missing.length?"a már rögzített hónapokból":C.st?`${hdLong(d.kata_kezdet)} óta`:"január 1-jétől"}${splitOk&&sp?`<br>${COLS.map(([g,l])=>`${l.toLowerCase()}: ${ft({ny:totNy,sz:totSz,lem:totLem,bor:totBor}[g])}`).join(" · ")}`:""}</span></div>
     <div class="tile"><span class="k">Éves KATA-keret</span><span class="v">${ft(C.keret)}</span><span class="h">${d.kata_honapok<12?`${d.kata_honapok} katás hónap × 1,5 millió Ft${d.kata_kezdet?` (${hdLong(d.kata_kezdet)} óta katás)`:""}`:"havonta 1,5 millió Ft"}</span></div>
     <div class="tile"><span class="k">Még felhasználható</span><span class="v">${ft(Math.max(C.left,0))}</span><span class="h">az év végéig</span></div>
     ${proj}
@@ -336,11 +356,12 @@ function render(d, app){
   </section>
   <section>
     <h2>Havi bontás</h2>
-    <p class="lead">Kattints egy hónapra a napi bontáshoz.${sp?` A ${nyLbl.toLowerCase()}es bevétel a ${isPg?"pénztárgép napi zárásaiból":"nyugtákból"}, a számlás bevétel a kiállított számláidból jön (a teljesítés napján).`:""}</p>
-    <div class="tbl"><table><thead><tr><th>Hónap</th>${sp?`<th>${nyLbl}</th><th>Számla</th>`:""}<th>Havi bevétel</th><th class="hide-n">Év elejétől</th><th class="hide-n">Keretből</th></tr></thead><tbody>${rows}</tbody>
-    <tfoot><tr><td class="lbl">Összesen</td>${sp?`<td>${splitOk?ft(totNy):""}</td><td>${splitOk?ft(totSz):""}</td>`:""}<td>${ft(C.used)}</td><td class="hide-n"></td><td class="hide-n">${pc(C.pct)}</td></tr></tfoot></table></div>
+    <p class="lead">Kattints egy hónapra a napi bontáshoz.${sp?` A ${nyLbl.toLowerCase()}es bevétel a ${isPg?"pénztárgép napi zárásaiból":"nyugtákból"}${totSz?", a számlás bevétel a kiállított számláidból (a teljesítés napján)":""}${totLem||totBor?", a Bolt lemondási díjai és a borravalók havonta egy összegben, a hónap utolsó napján":""} szerepelnek.`:""}</p>
+    <div class="tbl"><table class="${COLS.length>2?"wide":""}"><thead><tr><th>Hónap</th>${sp?COLS.map(([,l])=>`<th>${l}</th>`).join(""):""}<th>Havi bevétel</th><th class="hide-n hide-w">Év elejétől</th><th class="hide-n hide-w">Keretből</th></tr></thead><tbody>${rows}</tbody>
+    <tfoot><tr><td class="lbl">Összesen</td>${sp?COLS.map(([g])=>`<td>${splitOk?ft({ny:totNy,sz:totSz,lem:totLem,bor:totBor}[g]):""}</td>`).join(""):""}<td>${ft(C.used)}</td><td class="hide-n hide-w"></td><td class="hide-n hide-w">${pc(C.pct)}</td></tr></tfoot></table></div>
   </section>
   ${vevok}
+  ${boltSec}
   <footer class="foot">
     <p><strong>Honnan származnak az adatok?</strong> A NAV-hoz beküldött adatokból (napi nyugta-összesítők, pénztárgép-zárások, számlák), illetve a könyvelésből. Ha valamelyik összeg nem stimmel, szólj nekünk.</p>
     <p><strong>Fontos KATA-szabály:</strong> katásként csak magánszemélynek számlázhatsz (kivéve a taxisokat). Ha cégnek vagy egyéni vállalkozónak állítanál ki számlát, előtte keress minket.</p>
