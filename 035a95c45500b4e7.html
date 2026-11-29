@@ -196,7 +196,7 @@ table.vv tr.priv td{background:var(--bg)}
 </div>
 <main id="app" class="wrap" hidden></main>
 <script>
-const PAYLOAD = {"salt": "VIonNVfXX3SACc2wrIMf0Q==", "iv": "xpwpftfJvBkXMigZ", "iter": 600000, "ct": "H2OpwTPp/oV9Tz9S3NSCPhF9wwH/hMJphtQNzg8hJnRYgDZR20gcu0fzDbLY0vrXkvECb0t8II3iqEGXl7I5c1ccjh/Uj5VqdjsiBW+rz6JjIlzbzxc4HFLkkoPHnV12FwZsbmUgw1dye7niOQJPqU9qdCN1lMhbDXdXNJwAV4ikSsC3b2GBGBSwmQaDSuz+t1Lf5s3+BSHJfIlFoxv8NDluXuwBWT8g5mxYHO/ESxLlQkCsWk/QHfVJPubpa5gCiN2WmXr//SsQAzw+iLhMgLGPEMqmq5InxidszNvuKmB3ltBuI15FW33Ie0NOhFlXgL6L3t5af7uzMWWchNSyJVjIl5Q0YK3Pvk36s+B8jVHBvrGLaAv7ftefx7fOIx7UNZH/gLQs36uOtdnzy3q60IWKiYRRC5DSPISLIN/28yZnW8sfRUQ1cEXRG0wkPNSiEvmyOpLFLYcugjo113wT6XNvR2IPWhdK4WM+0haAQj1cOdasrokiKTFj9asnSpbJaee2fFNjrQVLATy2ffT3FBV15Y9TQGMkSPWHrUDH4QdC+U2hZ+bVOOdWtosgydH2fx81sjsMmRP2nifHtElSy8TnM0Bri1ES6FHrEkE65SyYD9rDC8dWad0DgkGNqYe+zotyoy2dO8jL927vuxA2rN1og06Q18+Q5JK6MC1Reny8NsGJfi759vAzP2UelwgK4bRzr3HUd3ceJqogA4exAmGlhAq2732wOgwYbY4WhABaH7tGVL3diLmbK4fTE/YqmFQxdF99jQFuhITC9NRqoJ0MrvXgYsngyS8zH5i725/4CztpEQUzYLZl5233dQw03SQpc3ZojVOxSRXOLIDlfg2BAuVpbQEQ39Fk3cM="};
+const PAYLOAD = {"salt": "lvnYrA2e5j5OUWalJbqEKQ==", "iv": "g4DeBhHHHMmHl8Q6", "iter": 600000, "ct": "o94NSCh57xo7082xeEs0vfBB4SWz54m1XrOviVJh2sui74GUMQ2d3nZOPMl46Y3tO8QUqOMKJBy+OFbjNqjzG+NeJXbY3jz6Tty3nICo9+1N6/NSfQRol6OFvvLfO+8jIjZv3Vx4gL8vx2wBQxoXUeYYDewrJ4TyqcOdE4qTFtm18YcxO1bH7f6QoigWxuJr4gz401SD3JFGs2RqBaX2Kq1bXjIsNU9J4mCJh2XX0zvzWldlvPdbMUSLJ86aC6VTnPCL3rS5tpRoFnoLSOxipoUQa7rBar9CpgCgBFTgsoc3/S9Yvya1K3UvphX+h9e80bdZTEg6G0rR5df9ip4RsnS899Gd0RvpNaPiP64PbCPAW8MsEbmIe1stbfiE47WfF2zW79v9ltKqvmpov/S4fDJdRbs7JFLEYhSz4q4nEziJ7LDkUHbMOLwakM03sb0cgX+PsszZfkr41n8tesigX5DdP0MMjh6XQHKsIXfmtYht8n6jOdvTC0j6y4nYelFezo1/BiIMRHw4Ij3AF9ljT7ho9miWrRSH13hg7dJwb7XB55TrFioar/Ro8yeOry+5dcA7RjJkZf1rCjgM5XDz9ZS5C8q639ALhVcHk12efDjIOpoCTv2yXzS+p5Cwxj66jRp/1Xz8gayTKpjjmTczfrijRSXo01TKkK0m+73pxK3bpMK5uzcy4olwV12VCrrwjTU2nW6nUxWevAqoiQ7udqTIreTwmn+hqTx+9pXbpx7/euTmkUMgTxvtUi0KNmMHelUwcFTlijX2E+7hHR8XdP6D6s231M05SrnuBYsbRVXwUO9F6GFkMAeG3SuaQCX8HLxhmHZBs+pj7DJWU22MRQZAvXlLkLzGrVbrd/I="};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -398,9 +398,9 @@ function render(d, app){
   const boltSec = B.length ? `
   <section>
     <h2>Bolt-jutalék és fordított ÁFA</h2>
-    <p class="lead">A Bolt (Észtország) havi rendszerhasználati díja után neked kell megfizetned a ${Math.round(RC*100)}%-os áfát (fordított adózás). Ez költség, a KATA-bevételedet nem csökkenti és nem is növeli.</p>
+    <p class="lead">A Bolt (Észtország) havi rendszerhasználati díja (a jutalék, a Bolt-kampányokkal csökkentve) után neked kell megfizetned a ${Math.round(RC*100)}%-os áfát (fordított adózás). Ez költség, a KATA-bevételedet nem csökkenti és nem is növeli.</p>
     <div class="tbl"><table class="bolt"><thead><tr><th>Hónap</th><th class="hide-n">Bolt-számla</th><th>Jutalék</th><th>Ford. ÁFA</th><th>Határidő</th></tr></thead><tbody>
-      ${B.map(b=>`<tr><td class="lbl">${HU_MF[+b.ho.slice(5,7)-1]}${b.reszleges?` <small>${+b.reszleges.slice(8,10)}-ig</small>`:""}</td><td class="hide-n">${esc(b.szamla||"még nincs számla")}</td><td>${ft(b.jutalek)}</td><td><b>${ft(Math.round(b.jutalek*RC))}</b></td><td>${HU_M[+rcDue(b.ho).slice(5,7)-1]} ${+rcDue(b.ho).slice(8,10)}.</td></tr>`).join("")}
+      ${B.map(b=>`<tr><td class="lbl">${HU_MF[+b.ho.slice(5,7)-1]}${b.reszleges?` <small>${+b.reszleges.slice(8,10)}-ig</small>`:""}</td><td class="hide-n">${esc(b.szamla||"még nincs számla")}</td><td>${ft(b.jutalek)}${b.kampany?`<br><small>${nf(b.jutalek_app||b.jutalek+b.kampany)} − ${nf(b.kampany)} kampány</small>`:""}</td><td><b>${ft(Math.round(b.jutalek*RC))}</b></td><td>${HU_M[+rcDue(b.ho).slice(5,7)-1]} ${+rcDue(b.ho).slice(8,10)}.</td></tr>`).join("")}
     </tbody><tfoot><tr><td class="lbl">Összesen</td><td class="hide-n"></td><td>${ft(B.reduce((a,b)=>a+b.jutalek,0))}</td><td>${ft(B.reduce((a,b)=>a+Math.round(b.jutalek*RC),0))}</td><td></td></tr></tfoot></table></div>
   </section>` : "";
   app.innerHTML = `
