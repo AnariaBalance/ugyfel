@@ -157,6 +157,16 @@ table.wide .hide-w{display:none}
 @media (max-width:560px){table.bolt th,table.bolt td{padding:9px 6px;font-size:13px}}
 table.vv td.lbl small{display:block}
 table.vv tr.priv td{background:var(--bg)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:-12px}
+.tabs button{font:inherit;font-size:14.5px;font-weight:600;background:none;color:var(--ink-2);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 14px;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.panel{display:flex;flex-direction:column;gap:32px}
+.vctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+#vq{font:inherit;flex:1 1 220px;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;font-weight:600;background:var(--surface);color:var(--ink-2);border:0;border-radius:0;padding:8px 11px;border-left:1px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
 .more{margin-top:10px;font:inherit;font-size:13.5px;font-weight:600;background:none;border:0;padding:0;color:var(--accent);cursor:pointer}
 </style>
 <div id="lock" class="lock">
@@ -176,7 +186,7 @@ table.vv tr.priv td{background:var(--bg)}
 </div>
 <main id="app" class="wrap" hidden></main>
 <script>
-const PAYLOAD = {"salt": "iC2QrllOLtuaCNYqeDNadw==", "iv": "3KCxpAjh91HYTsAB", "iter": 600000, "ct": "UYkA1uu0GNqZ0vVoX/qGgNxEpgN9GGSKfgA7QWS8J5AGDVgzQLRqTAdqmzV76l6qKgo5l74pX0Pg5hdKp85zY/1+Vv2HxYFBTSu2ANu39dZn6Mf4lCDh3AgKEh+xkP0RzeY9/lq6OLi1gtturZX8vM2Nu3T7JnDAU/Cq93MEmyaIpZ/h4DVX5qOi8IIuce78R492NXnLfe4C+F23Xc5FpDE2L+U8Nmmld/J8AbpJ72S4aWibdmeQ4tgmzxZzJNPgIH1vQP81a7uD/c6kbd5eHVVXXrO/jmIZF/OSBzYOPf/kWLdIxlUgNpeV4lpKkWtedUdlWPmidKSJkAkPcwdRFxCung4NVUcESKg8RtWoEyN8fk+KVS6u1r2SBGYkLjwi2UKP95BV5YTTa4FS76Sj9eG22eTvwfFPn2eTMkKVCvWLgtdZ+K+1yATf8nb1186cWotRnp23UQ2radLYZQJNKJVhnqEHIo4ogZjmANmjk1nnWgbhigyAoeeOFOrG5yExidDRK/OrREk1Qh7qIQ3s90W9LDCPdDHDAa+NkEruZivNP1TUdDJbcgxJ5rqnc8WdNWpf74jBurX3oHAE4O7Xs6XWpI+edb925tVSym5o5aU/w1jSNQ6OKUbShy0B1Kle+m9GlKUO93jlA8tx6snNgyeuf44acgA5EKXNRHJ0gKdliy6m3PkQNlUMeYKxQdYxkpfHG3SUN6zSbmb2YZDKHxv+BLrUxdaxND6MGDY="};
+const PAYLOAD = {"salt": "1F8oLZmQZgt5T32CfwQRdg==", "iv": "/5bFSallC3vJM0AT", "iter": 600000, "ct": "zXZTAJhd2JkPlRN9W5uzFcj/8ToJoXT8e38Ldpu5sE8UsO6+oW2ckzDBUtmUABt5H7iheMIT/3zxGl5xVONCLhEybyKBQTUzLyExE4oB9UkEM6Aq2gU2G+/S3ohAsw97CkTE0BP5FZ9HE0sVhGB3h3uewZNTqYFIaN9WnxC5jUTY3vDtolpwChA7Cn6H1EfMC0HvXDy4cjB0m7L0G6BFAMGFDs6BFB/4Sq3QV/lvERtTIhLlQNiNLaabN0jC6T3jaon/hUlYehnHMSpk48/SWfxW8TEnu+prIJ9jFT1gORCAEY5R5soTPoKv/dNuREJrGF0AfOs2xOhXewlFd9nKE7HKrj0FF/m6TZpMWykyobWUExJIw3n8Jswg+qkQL4NMILJsxHgvLopZF7acQerbM0bdLCE6PbwQr7C7jzK1YCmtIlTz4xbCY11JBQU3biTVB8FnWsM7GKBgcGWjjb2Y1KcnRqRZIYwkZ0yEnOsJM9rYrgNFDVswQlaoOctqHZdKlgRLe90c/8OuCMpTgB/Dx+JWC+Y8O2BPMESOLth6ctk9R0XPJK2xwBKLsoz0UmSEb0y17D3r8HoBDjDDom9iNY0SrXsPdPu1DgqKmebArqH02DsPMs+AwGJOuhMEYou9AwvB5kxo/HgIM9vcZv3q5nUIVYGIxlCfx4QbkYmtDtwfieXnY7A7fnyE2FyGTgX70s2DwFqMm/cWEdj6F05enCKmL60jpinkJgha+Xc="};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -292,20 +302,25 @@ function render(d, app){
   const vl = Object.entries(byV).sort((a,b)=>b[1].o-a[1].o);
   const privO = totNy, privN = T.filter(t=>grp(t)==="ny").reduce((a,t)=>a+(t.n||0),0);
   const vTot = privO + totSz + totLem + totBor;
-  const share = o => vTot ? pc(o/vTot*100) : "–";
-  const vRow = ([k,e],i) => `<tr${i>=10?' class="vx" hidden':""}><td class="lbl">${esc(k)}<small>${e.n} számla · utolsó: ${hdLong(e.last)}</small></td><td>${ft(e.o)}</td><td class="hide-n">${share(e.o)}</td></tr>`;
+  const share = o => !vTot ? "–" : (o > 0 && o/vTot*100 < 0.05) ? "<0,1%" : pc(o/vTot*100);
+  const VR = [
+    ...(privO?[{k:"Magánszemélyek", sub:`${isPg?"pénztárgép":"nyugta"}${privN?` · ${nf(privN)} nyugta`:""}`, o:privO, priv:true}]:[]),
+    ...(totLem?[{k:"Bolt – lemondási díjak", sub:"havonta egy összegben", o:totLem, priv:true}]:[]),
+    ...(totBor?[{k:"Borravalók", sub:"havonta egy összegben", o:totBor, priv:true}]:[]),
+    ...vl.map(([k,e])=>({k, sub:`${e.n} számla · utolsó: ${hdLong(e.last)}`, o:e.o, n:e.n}))];
   const vevok = vTot ? `
   <section>
     <h2>Bevétel vevőnként</h2>
     <p class="lead">${vl.length ? `Kiállított számláid vevőnként összesítve${privO?`, mellette a ${isPg?"pénztárgépes":"nyugtás"} forgalmad, ami magánszemélyektől származik`:""}.` : `Idén minden bevételed ${isPg?"pénztárgépes":"nyugtás"} forgalom magánszemélyektől; számlát ${d.year}-ban még nem állítottál ki.`}</p>
-    <div class="tbl"><table class="vv"><thead><tr><th>Vevő</th><th>Bevétel</th><th class="hide-n">Arány</th></tr></thead><tbody>
-      ${privO?`<tr class="priv"><td class="lbl">Magánszemélyek<small>${isPg?"pénztárgép":"nyugta"}${privN?` · ${nf(privN)} nyugta`:""}</small></td><td>${ft(privO)}</td><td class="hide-n">${share(privO)}</td></tr>`:""}
-      ${totLem?`<tr class="priv"><td class="lbl">Bolt – lemondási díjak<small>havonta egy összegben</small></td><td>${ft(totLem)}</td><td class="hide-n">${share(totLem)}</td></tr>`:""}
-      ${totBor?`<tr class="priv"><td class="lbl">Borravalók<small>havonta egy összegben</small></td><td>${ft(totBor)}</td><td class="hide-n">${share(totBor)}</td></tr>`:""}
-      ${vl.map(vRow).join("")}
-    </tbody><tfoot><tr><td class="lbl">Összesen${vl.length?` <small>${vl.length} vevő</small>`:""}</td><td>${ft(vTot)}</td><td class="hide-n">100%</td></tr></tfoot></table></div>
+    <div class="vctl">
+      <input id="vq" type="search" placeholder="Keresés vevőre…" aria-label="Keresés vevőre" autocomplete="off">
+      <div class="seg" role="group" aria-label="Sorrend">
+        <button data-s="o-" aria-pressed="true">Összeg ↓</button><button data-s="o+" aria-pressed="false">Összeg ↑</button><button data-s="a+" aria-pressed="false">A–Z</button><button data-s="a-" aria-pressed="false">Z–A</button>
+      </div>
+    </div>
+    <div class="tbl"><table class="vv"><thead><tr><th>Vevő</th><th>Bevétel</th><th class="hide-n">Arány</th></tr></thead><tbody id="vbody"></tbody>
+    <tfoot><tr><td class="lbl" id="vfootl"></td><td id="vfoot"></td><td class="hide-n" id="vfootp"></td></tr></tfoot></table></div>
     ${Math.abs(vTot - C.used) > 1 ? `<p class="lead" style="margin-top:10px">A ${ft(C.used - vTot)} különbözet kézzel rögzített havi összegekből jön, ezeknél nincs vevőnkénti bontás.</p>` : ""}
-    ${vl.length>10?`<button class="more" id="vmore" aria-expanded="false">Mind a ${vl.length} vevő mutatása</button>`:""}
   </section>` : "";
   const B = d.bolt || [], RC = d.forditott_afa_kulcs || 0.27;
   const rcDue = ym => { const [y,m] = ym.split("-").map(Number); const ny = m===12?y+1:y, nm = m===12?1:m+1; return `${ny}-${String(nm).padStart(2,"0")}-20`; };
@@ -324,6 +339,8 @@ function render(d, app){
     <h1>${esc(d.name)}</h1>
     <p class="sub">Állapot: ${hdLong(d.asOf)} · kisadózó (KATA)</p>
   </header>
+  ${vevok?`<nav class="tabs" role="tablist"><button role="tab" id="tb1" aria-selected="true" aria-controls="p1">Összesítés</button><button role="tab" id="tb2" aria-selected="false" aria-controls="p2">Bevétel vevőnként</button></nav>`:""}
+  <div id="p1" class="panel" role="tabpanel">
   ${miss}
   ${note}
   ${status}
@@ -360,16 +377,37 @@ function render(d, app){
     <div class="tbl"><table class="${COLS.length>2?"wide":""}"><thead><tr><th>Hónap</th>${sp?COLS.map(([,l])=>`<th>${l}</th>`).join(""):""}<th>Havi bevétel</th><th class="hide-n hide-w">Év elejétől</th><th class="hide-n hide-w">Keretből</th></tr></thead><tbody>${rows}</tbody>
     <tfoot><tr><td class="lbl">Összesen</td>${sp?COLS.map(([g])=>`<td>${splitOk?ft({ny:totNy,sz:totSz,lem:totLem,bor:totBor}[g]):""}</td>`).join(""):""}<td>${ft(C.used)}</td><td class="hide-n hide-w"></td><td class="hide-n hide-w">${pc(C.pct)}</td></tr></tfoot></table></div>
   </section>
-  ${vevok}
   ${boltSec}
+  </div>
+  ${vevok?`<div id="p2" class="panel" role="tabpanel" hidden>${vevok}</div>`:""}
   <footer class="foot">
     <p><strong>Honnan származnak az adatok?</strong> A NAV-hoz beküldött adatokból (napi nyugta-összesítők, pénztárgép-zárások, számlák), illetve a könyvelésből. Ha valamelyik összeg nem stimmel, szólj nekünk.</p>
     <p><strong>Fontos KATA-szabály:</strong> katásként csak magánszemélynek számlázhatsz (kivéve a taxisokat). Ha cégnek vagy egyéni vállalkozónak állítanál ki számlát, előtte keress minket.</p>
     <p>Anaria Balance Kft. · utolsó frissítés: ${hdLong(d.asOf)}</p>
   </footer>`;
-  const vm = app.querySelector("#vmore");
-  if (vm) vm.addEventListener("click", ()=>{ const open = vm.getAttribute("aria-expanded") !== "true"; vm.setAttribute("aria-expanded", open);
-    app.querySelectorAll("tr.vx").forEach(r=>r.hidden = !open); vm.textContent = open ? "Csak az első 10 vevő" : `Mind a ${vl.length} vevő mutatása`; });
+  const tb1 = app.querySelector("#tb1"), tb2 = app.querySelector("#tb2");
+  if (tb1) {
+    const show = n => { tb1.setAttribute("aria-selected", n===1); tb2.setAttribute("aria-selected", n===2);
+      app.querySelector("#p1").hidden = n!==1; app.querySelector("#p2").hidden = n!==2; window.scrollTo({top:0}); };
+    tb1.addEventListener("click", ()=>show(1)); tb2.addEventListener("click", ()=>show(2));
+    let vs = "o-";
+    const coll = new Intl.Collator("hu", {sensitivity:"base"});
+    const norm = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+    const drawV = () => {
+      const q = norm(app.querySelector("#vq").value.trim());
+      let L = VR.filter(r => !q || norm(r.k).includes(q));
+      L.sort((a,b)=> vs==="o-" ? b.o-a.o : vs==="o+" ? a.o-b.o : vs==="a+" ? coll.compare(a.k,b.k) : coll.compare(b.k,a.k));
+      app.querySelector("#vbody").innerHTML = L.length ? L.map(r=>`<tr${r.priv?' class="priv"':""}><td class="lbl">${esc(r.k)}<small>${r.sub}</small></td><td>${ft(r.o)}</td><td class="hide-n">${share(r.o)}</td></tr>`).join("")
+        : `<tr><td class="lbl" colspan="3">Nincs ilyen nevű vevő.</td></tr>`;
+      const so = L.reduce((a,r)=>a+r.o,0), nv = L.filter(r=>!r.priv).length;
+      app.querySelector("#vfootl").innerHTML = `${q?"Találatok":"Összesen"}${nv?` <small>${nv} vevő</small>`:""}`;
+      app.querySelector("#vfoot").textContent = ft(so); app.querySelector("#vfootp").textContent = share(so);
+    };
+    app.querySelector("#vq").addEventListener("input", drawV);
+    app.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click", ()=>{ vs = b.dataset.s;
+      app.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed", x===b)); drawV(); }));
+    drawV();
+  }
   app.querySelectorAll("button.qx[data-m]").forEach(b=>b.addEventListener("click", ()=>{
     const open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", open);
     app.querySelectorAll(`tr.mr[data-m="${b.dataset.m}"]`).forEach(r=>r.hidden = !open); }));

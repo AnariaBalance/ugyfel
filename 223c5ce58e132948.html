@@ -157,6 +157,16 @@ table.wide .hide-w{display:none}
 @media (max-width:560px){table.bolt th,table.bolt td{padding:9px 6px;font-size:13px}}
 table.vv td.lbl small{display:block}
 table.vv tr.priv td{background:var(--bg)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:-12px}
+.tabs button{font:inherit;font-size:14.5px;font-weight:600;background:none;color:var(--ink-2);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 14px;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.panel{display:flex;flex-direction:column;gap:32px}
+.vctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+#vq{font:inherit;flex:1 1 220px;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;font-weight:600;background:var(--surface);color:var(--ink-2);border:0;border-radius:0;padding:8px 11px;border-left:1px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
 .more{margin-top:10px;font:inherit;font-size:13.5px;font-weight:600;background:none;border:0;padding:0;color:var(--accent);cursor:pointer}
 </style>
 <div id="lock" class="lock">
@@ -176,7 +186,7 @@ table.vv tr.priv td{background:var(--bg)}
 </div>
 <main id="app" class="wrap" hidden></main>
 <script>
-const PAYLOAD = {"salt": "Rruf9gB4/O3NsLxvTX729A==", "iv": "EyuUgr6JHbs9Z3S/", "iter": 600000, "ct": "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"};
+const PAYLOAD = {"salt": "TB88LB8TqNwTmNMtbb0OGQ==", "iv": "RMwOSSfF+hZagTOc", "iter": 600000, "ct": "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"};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -292,20 +302,25 @@ function render(d, app){
   const vl = Object.entries(byV).sort((a,b)=>b[1].o-a[1].o);
   const privO = totNy, privN = T.filter(t=>grp(t)==="ny").reduce((a,t)=>a+(t.n||0),0);
   const vTot = privO + totSz + totLem + totBor;
-  const share = o => vTot ? pc(o/vTot*100) : "–";
-  const vRow = ([k,e],i) => `<tr${i>=10?' class="vx" hidden':""}><td class="lbl">${esc(k)}<small>${e.n} számla · utolsó: ${hdLong(e.last)}</small></td><td>${ft(e.o)}</td><td class="hide-n">${share(e.o)}</td></tr>`;
+  const share = o => !vTot ? "–" : (o > 0 && o/vTot*100 < 0.05) ? "<0,1%" : pc(o/vTot*100);
+  const VR = [
+    ...(privO?[{k:"Magánszemélyek", sub:`${isPg?"pénztárgép":"nyugta"}${privN?` · ${nf(privN)} nyugta`:""}`, o:privO, priv:true}]:[]),
+    ...(totLem?[{k:"Bolt – lemondási díjak", sub:"havonta egy összegben", o:totLem, priv:true}]:[]),
+    ...(totBor?[{k:"Borravalók", sub:"havonta egy összegben", o:totBor, priv:true}]:[]),
+    ...vl.map(([k,e])=>({k, sub:`${e.n} számla · utolsó: ${hdLong(e.last)}`, o:e.o, n:e.n}))];
   const vevok = vTot ? `
   <section>
     <h2>Bevétel vevőnként</h2>
     <p class="lead">${vl.length ? `Kiállított számláid vevőnként összesítve${privO?`, mellette a ${isPg?"pénztárgépes":"nyugtás"} forgalmad, ami magánszemélyektől származik`:""}.` : `Idén minden bevételed ${isPg?"pénztárgépes":"nyugtás"} forgalom magánszemélyektől; számlát ${d.year}-ban még nem állítottál ki.`}</p>
-    <div class="tbl"><table class="vv"><thead><tr><th>Vevő</th><th>Bevétel</th><th class="hide-n">Arány</th></tr></thead><tbody>
-      ${privO?`<tr class="priv"><td class="lbl">Magánszemélyek<small>${isPg?"pénztárgép":"nyugta"}${privN?` · ${nf(privN)} nyugta`:""}</small></td><td>${ft(privO)}</td><td class="hide-n">${share(privO)}</td></tr>`:""}
-      ${totLem?`<tr class="priv"><td class="lbl">Bolt – lemondási díjak<small>havonta egy összegben</small></td><td>${ft(totLem)}</td><td class="hide-n">${share(totLem)}</td></tr>`:""}
-      ${totBor?`<tr class="priv"><td class="lbl">Borravalók<small>havonta egy összegben</small></td><td>${ft(totBor)}</td><td class="hide-n">${share(totBor)}</td></tr>`:""}
-      ${vl.map(vRow).join("")}
-    </tbody><tfoot><tr><td class="lbl">Összesen${vl.length?` <small>${vl.length} vevő</small>`:""}</td><td>${ft(vTot)}</td><td class="hide-n">100%</td></tr></tfoot></table></div>
+    <div class="vctl">
+      <input id="vq" type="search" placeholder="Keresés vevőre…" aria-label="Keresés vevőre" autocomplete="off">
+      <div class="seg" role="group" aria-label="Sorrend">
+        <button data-s="o-" aria-pressed="true">Összeg ↓</button><button data-s="o+" aria-pressed="false">Összeg ↑</button><button data-s="a+" aria-pressed="false">A–Z</button><button data-s="a-" aria-pressed="false">Z–A</button>
+      </div>
+    </div>
+    <div class="tbl"><table class="vv"><thead><tr><th>Vevő</th><th>Bevétel</th><th class="hide-n">Arány</th></tr></thead><tbody id="vbody"></tbody>
+    <tfoot><tr><td class="lbl" id="vfootl"></td><td id="vfoot"></td><td class="hide-n" id="vfootp"></td></tr></tfoot></table></div>
     ${Math.abs(vTot - C.used) > 1 ? `<p class="lead" style="margin-top:10px">A ${ft(C.used - vTot)} különbözet kézzel rögzített havi összegekből jön, ezeknél nincs vevőnkénti bontás.</p>` : ""}
-    ${vl.length>10?`<button class="more" id="vmore" aria-expanded="false">Mind a ${vl.length} vevő mutatása</button>`:""}
   </section>` : "";
   const B = d.bolt || [], RC = d.forditott_afa_kulcs || 0.27;
   const rcDue = ym => { const [y,m] = ym.split("-").map(Number); const ny = m===12?y+1:y, nm = m===12?1:m+1; return `${ny}-${String(nm).padStart(2,"0")}-20`; };
@@ -324,6 +339,8 @@ function render(d, app){
     <h1>${esc(d.name)}</h1>
     <p class="sub">Állapot: ${hdLong(d.asOf)} · kisadózó (KATA)</p>
   </header>
+  ${vevok?`<nav class="tabs" role="tablist"><button role="tab" id="tb1" aria-selected="true" aria-controls="p1">Összesítés</button><button role="tab" id="tb2" aria-selected="false" aria-controls="p2">Bevétel vevőnként</button></nav>`:""}
+  <div id="p1" class="panel" role="tabpanel">
   ${miss}
   ${note}
   ${status}
@@ -360,16 +377,37 @@ function render(d, app){
     <div class="tbl"><table class="${COLS.length>2?"wide":""}"><thead><tr><th>Hónap</th>${sp?COLS.map(([,l])=>`<th>${l}</th>`).join(""):""}<th>Havi bevétel</th><th class="hide-n hide-w">Év elejétől</th><th class="hide-n hide-w">Keretből</th></tr></thead><tbody>${rows}</tbody>
     <tfoot><tr><td class="lbl">Összesen</td>${sp?COLS.map(([g])=>`<td>${splitOk?ft({ny:totNy,sz:totSz,lem:totLem,bor:totBor}[g]):""}</td>`).join(""):""}<td>${ft(C.used)}</td><td class="hide-n hide-w"></td><td class="hide-n hide-w">${pc(C.pct)}</td></tr></tfoot></table></div>
   </section>
-  ${vevok}
   ${boltSec}
+  </div>
+  ${vevok?`<div id="p2" class="panel" role="tabpanel" hidden>${vevok}</div>`:""}
   <footer class="foot">
     <p><strong>Honnan származnak az adatok?</strong> A NAV-hoz beküldött adatokból (napi nyugta-összesítők, pénztárgép-zárások, számlák), illetve a könyvelésből. Ha valamelyik összeg nem stimmel, szólj nekünk.</p>
     <p><strong>Fontos KATA-szabály:</strong> katásként csak magánszemélynek számlázhatsz (kivéve a taxisokat). Ha cégnek vagy egyéni vállalkozónak állítanál ki számlát, előtte keress minket.</p>
     <p>Anaria Balance Kft. · utolsó frissítés: ${hdLong(d.asOf)}</p>
   </footer>`;
-  const vm = app.querySelector("#vmore");
-  if (vm) vm.addEventListener("click", ()=>{ const open = vm.getAttribute("aria-expanded") !== "true"; vm.setAttribute("aria-expanded", open);
-    app.querySelectorAll("tr.vx").forEach(r=>r.hidden = !open); vm.textContent = open ? "Csak az első 10 vevő" : `Mind a ${vl.length} vevő mutatása`; });
+  const tb1 = app.querySelector("#tb1"), tb2 = app.querySelector("#tb2");
+  if (tb1) {
+    const show = n => { tb1.setAttribute("aria-selected", n===1); tb2.setAttribute("aria-selected", n===2);
+      app.querySelector("#p1").hidden = n!==1; app.querySelector("#p2").hidden = n!==2; window.scrollTo({top:0}); };
+    tb1.addEventListener("click", ()=>show(1)); tb2.addEventListener("click", ()=>show(2));
+    let vs = "o-";
+    const coll = new Intl.Collator("hu", {sensitivity:"base"});
+    const norm = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+    const drawV = () => {
+      const q = norm(app.querySelector("#vq").value.trim());
+      let L = VR.filter(r => !q || norm(r.k).includes(q));
+      L.sort((a,b)=> vs==="o-" ? b.o-a.o : vs==="o+" ? a.o-b.o : vs==="a+" ? coll.compare(a.k,b.k) : coll.compare(b.k,a.k));
+      app.querySelector("#vbody").innerHTML = L.length ? L.map(r=>`<tr${r.priv?' class="priv"':""}><td class="lbl">${esc(r.k)}<small>${r.sub}</small></td><td>${ft(r.o)}</td><td class="hide-n">${share(r.o)}</td></tr>`).join("")
+        : `<tr><td class="lbl" colspan="3">Nincs ilyen nevű vevő.</td></tr>`;
+      const so = L.reduce((a,r)=>a+r.o,0), nv = L.filter(r=>!r.priv).length;
+      app.querySelector("#vfootl").innerHTML = `${q?"Találatok":"Összesen"}${nv?` <small>${nv} vevő</small>`:""}`;
+      app.querySelector("#vfoot").textContent = ft(so); app.querySelector("#vfootp").textContent = share(so);
+    };
+    app.querySelector("#vq").addEventListener("input", drawV);
+    app.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click", ()=>{ vs = b.dataset.s;
+      app.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed", x===b)); drawV(); }));
+    drawV();
+  }
   app.querySelectorAll("button.qx[data-m]").forEach(b=>b.addEventListener("click", ()=>{
     const open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", open);
     app.querySelectorAll(`tr.mr[data-m="${b.dataset.m}"]`).forEach(r=>r.hidden = !open); }));
