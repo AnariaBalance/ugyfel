@@ -186,7 +186,7 @@ table.vv tr.priv td{background:var(--bg)}
 </div>
 <main id="app" class="wrap" hidden></main>
 <script>
-const PAYLOAD = {"salt": "1F8oLZmQZgt5T32CfwQRdg==", "iv": "/5bFSallC3vJM0AT", "iter": 600000, "ct": "zXZTAJhd2JkPlRN9W5uzFcj/8ToJoXT8e38Ldpu5sE8UsO6+oW2ckzDBUtmUABt5H7iheMIT/3zxGl5xVONCLhEybyKBQTUzLyExE4oB9UkEM6Aq2gU2G+/S3ohAsw97CkTE0BP5FZ9HE0sVhGB3h3uewZNTqYFIaN9WnxC5jUTY3vDtolpwChA7Cn6H1EfMC0HvXDy4cjB0m7L0G6BFAMGFDs6BFB/4Sq3QV/lvERtTIhLlQNiNLaabN0jC6T3jaon/hUlYehnHMSpk48/SWfxW8TEnu+prIJ9jFT1gORCAEY5R5soTPoKv/dNuREJrGF0AfOs2xOhXewlFd9nKE7HKrj0FF/m6TZpMWykyobWUExJIw3n8Jswg+qkQL4NMILJsxHgvLopZF7acQerbM0bdLCE6PbwQr7C7jzK1YCmtIlTz4xbCY11JBQU3biTVB8FnWsM7GKBgcGWjjb2Y1KcnRqRZIYwkZ0yEnOsJM9rYrgNFDVswQlaoOctqHZdKlgRLe90c/8OuCMpTgB/Dx+JWC+Y8O2BPMESOLth6ctk9R0XPJK2xwBKLsoz0UmSEb0y17D3r8HoBDjDDom9iNY0SrXsPdPu1DgqKmebArqH02DsPMs+AwGJOuhMEYou9AwvB5kxo/HgIM9vcZv3q5nUIVYGIxlCfx4QbkYmtDtwfieXnY7A7fnyE2FyGTgX70s2DwFqMm/cWEdj6F05enCKmL60jpinkJgha+Xc="};
+const PAYLOAD = {"salt": "4qfopLThlB1YwpCki8ubVA==", "iv": "QXljxNAnaBtSWBzX", "iter": 600000, "ct": "Ay9GZv9QyYBmgyKvq0Qeu2qpX4aO58/zvfiGLn4nKqk1fbpptadxd8kxFcdIFG0nXuU6rj+O0WC3QFHnftB0EupwMDF99UGNB072HRMfe0Rv7R/LYvKo5tI7H3Rc+bjln5Q6Lk9+7jDWGySHAf48lziJSyRwcXffMznPTeGhWF4lUOXhM3tFPZ3tbgwmR35WQt6tg1iSSZdyMctNFMUfLnB1j3kAdOO4L+7lZ6g9fQKWLFyy6JIWn663uxa3MBuvYPLkv6mpls1JixI0IK1RHAuNrHYFj+HtOzTPVj2S6diCxsiZCqwPv2VJ5VLFMqEv2FD2TAYs7FAj8h+IeVr6jLl2UQfmGfORdOs/j5n7tRrGPCAwIt87zyxQ/SIss4vjwRR6BjxZNShyGRGcvKZuFogxeQhbD8V25Q1pr3hv78YcVlCy9pbjVpOfIWpVu1cRAJvWfhUNqSJNgRx2V5HJC09ffJn2u4udnGo1j/nyY1bn2bMojeN5TPsL9gj2lr7n930Ab79XFyIAq2b/D9ZoVChkGJ9bszYV9S1PrdexyKesjRQNVPFfoUvNP9K1CwoSlKbcWngfYDsnUpPib+YJ+I+NCmddycpQYa2Lq8j/3NoMXIbn6k7gsKb8bN59IuSUg4d9XQJxHpNcgbp9ppivx0G77MTvm2crk3A1BekWDYPuiezyw4cWW2Q0/EyTZOK3etgev5MHr1FkNnc6Bq0GDIeQEVxNaC8+mzLgrPk="};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -293,7 +293,7 @@ function render(d, app){
     const name = `${HU_MF[i]}${i===C.asM-1?" <small>folyamatban</small>":""}`;
     const lbl = mt.length ? `<button class="qx" aria-expanded="false" data-m="${i}">${HU_MF[i]}</button>${i===C.asM-1?" <small>folyamatban</small>":""}` : name;
     const head = `<tr><td class="lbl">${lbl}</td>${v==null?`<td class="miss" colspan="${nc-1}">még nincs rögzítve</td>`:`${sp?parts.map(x=>`<td>${ok&&x?ft(x):"–"}</td>`).join(""):""}<td><b>${ft(v)}</b></td><td class="hide-n hide-w">${ft(C.cumul[i])}</td><td class="hide-n hide-w">${pc(C.cumul[i]/C.keret*100)}</td>`}</tr>`;
-    const det = mt.map(t=>{ const desc = t.t==="sz" ? `${esc(t.sz)} · ${esc(t.v)}${t.f?` · ${FIZ[t.f]||esc(t.f)}`:""}` : `${SRC[t.t]}${t.n?` · ${t.n} nyugta`:""}`;
+    const det = mt.map(t=>{ const desc = t.t==="sz" ? `${esc(t.sz)} · ${esc(t.v)}${t.f?` · ${FIZ[t.f]||esc(t.f)}`:""}` : `${SRC[t.t]}${t.n?` · ${t.n} nyugta`:""}${t.src==="xls"?" · havi kimutatásból":""}`;
       return `<tr class="mr${t.t==="sz"?" sz":""}" data-m="${i}" hidden><td class="lbl">${dLbl(t.d)}<small>${t.t==="sz"?"Számla: ":""}${desc}</small></td>${sp?COLS.map(([g])=>`<td>${grp(t)===g?ft(t.o):""}</td>`).join("")+"<td></td>":`<td>${ft(t.o)}</td>`}<td class="hide-n hide-w"></td><td class="hide-n hide-w"></td></tr>`; }).join("");
     return head + det; }).join("");
   // vevőnkénti összesítés: számlák vevőnként, a nyugtás/pénztárgépes forgalom magánszemélyeknek
