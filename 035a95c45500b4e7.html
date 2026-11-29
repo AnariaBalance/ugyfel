@@ -196,7 +196,7 @@ table.vv tr.priv td{background:var(--bg)}
 </div>
 <main id="app" class="wrap" hidden></main>
 <script>
-const PAYLOAD = {"salt": "/bn/7i/sX1VtjkNJ0/5VRw==", "iv": "axTgoyl/yihmATA3", "iter": 600000, "ct": "FgzFgJuzA7W9zIB74+gvSPNczl0RvlMnGHsEnX842LodwvOELUxBNnHljIMBLtdbNa9tbFKE2yBH0RFN2/2vu6k62GiR3HE+l1z2/pMUkNn+HEs4AZheLyvBb/4ofGWnv9ZCRkJ9HKoPJYAjJZdwNjsQRfOzQSTOO5z7oz/iDIkkxzg+/2ZUThSZi7BuiSYM3bb5xiC5qBQWxdvzEspNy02FrbOi77ESBIGat8UczCQ0rAFqXSRyhXJJx9Qnu8Fyf1/x0074JNz7SWDm4bINlSdMOFoF56R4yqr2mwhnTOLcl+mR2yLmxpl87saAwtOBXKYPyQohbosLmljwHL0gwQUQ3zWgWzuVcYjSC8qjiSsIXyFb3zrAedHwDNpuaWgv0csndL6g7lXGE0gXKQXXVCHS218bcRRvrE/da3cAlYWMUr3XZ7sKvSIwKvBC2xaQz/5gj56nzlbie3e4fMYz5oeuCXuRln91BXljLrUedzfQRO2ezODoPSu9WraUkyIXSnwz+5TwM/yfxPPb+W3xd7yLzC2kZTsB+js6Fh0NmOlUqysQQ11GsVa+zU0/otJS7aUu1emBl3/Va0CM+q8QnWRLZKfhTaS1va2xww9G/HsrXArq99MquMUyykUSWMvnpo8HyQe7iRssZaCAxXawTL/QoF9AnqSHbrxHrkVI+A8MCJVxvBf0P0Ez5YcWZt4K61+5EkFouFm30ViPOsUZzBJcQ57uGHmePhiOSmKDwYWVCXlWUGT9SsJ/rQw+x9ZNDWICnH3iB5FnRPTF+/CZ1az4HRXQMJbssWbL0nIetMy7U6Jq5ct4GGh3sbJjl54kR3wfojZrE+tK2vTZPxl2ZS3enU8yG+pdYczlVqY="};
+const PAYLOAD = {"salt": "VIonNVfXX3SACc2wrIMf0Q==", "iv": "xpwpftfJvBkXMigZ", "iter": 600000, "ct": "H2OpwTPp/oV9Tz9S3NSCPhF9wwH/hMJphtQNzg8hJnRYgDZR20gcu0fzDbLY0vrXkvECb0t8II3iqEGXl7I5c1ccjh/Uj5VqdjsiBW+rz6JjIlzbzxc4HFLkkoPHnV12FwZsbmUgw1dye7niOQJPqU9qdCN1lMhbDXdXNJwAV4ikSsC3b2GBGBSwmQaDSuz+t1Lf5s3+BSHJfIlFoxv8NDluXuwBWT8g5mxYHO/ESxLlQkCsWk/QHfVJPubpa5gCiN2WmXr//SsQAzw+iLhMgLGPEMqmq5InxidszNvuKmB3ltBuI15FW33Ie0NOhFlXgL6L3t5af7uzMWWchNSyJVjIl5Q0YK3Pvk36s+B8jVHBvrGLaAv7ftefx7fOIx7UNZH/gLQs36uOtdnzy3q60IWKiYRRC5DSPISLIN/28yZnW8sfRUQ1cEXRG0wkPNSiEvmyOpLFLYcugjo113wT6XNvR2IPWhdK4WM+0haAQj1cOdasrokiKTFj9asnSpbJaee2fFNjrQVLATy2ffT3FBV15Y9TQGMkSPWHrUDH4QdC+U2hZ+bVOOdWtosgydH2fx81sjsMmRP2nifHtElSy8TnM0Bri1ES6FHrEkE65SyYD9rDC8dWad0DgkGNqYe+zotyoy2dO8jL927vuxA2rN1og06Q18+Q5JK6MC1Reny8NsGJfi759vAzP2UelwgK4bRzr3HUd3ceJqogA4exAmGlhAq2732wOgwYbY4WhABaH7tGVL3diLmbK4fTE/YqmFQxdF99jQFuhITC9NRqoJ0MrvXgYsngyS8zH5i725/4CztpEQUzYLZl5233dQw03SQpc3ZojVOxSRXOLIDlfg2BAuVpbQEQ39Fk3cM="};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -418,7 +418,7 @@ function render(d, app){
     <span class="lbl">Következő KATA-befizetés · ${HU_MF[taxM]}i tételes adó</span>
     <span class="date">${dueY}. ${HU_MF[dueM]} 12.</span>
     <span class="amt">${ft(d.havi_ado)}</span>
-    <p class="det">A tételes adó havonta fix összeg, nem függ a bevételtől. Ha a 12-e nem munkanap, a következő munkanap a határidő.${rcNext?`<br><b>Fordított ÁFA a Bolt ${HU_MF[+rcNext.ho.slice(5,7)-1]}i jutaléka után: ${ft(rcNext.afa)}, határidő: ${hdLong(rcNext.due)}.</b>`:""}</p>
+    <p class="det">A tételes adó havonta fix összeg, nem függ a bevételtől. Ha a 12-e nem munkanap, a következő munkanap a határidő.${rcNext?`<br><b>Fordított ÁFA a Bolt ${HU_MF[+rcNext.ho.slice(5,7)-1]}i jutaléka után: ${ft(rcNext.afa)}, határidő: ${hdLong(rcNext.due)}</b>`:""}</p>
   </section>
   <section class="tiles" aria-label="Összesítés">
     <div class="tile"><span class="k">Bevétel ${d.year}-ban eddig</span><span class="v">${ft(C.used)}</span><span class="h">${C.missing.length?"a már rögzített hónapokból":C.st?`${hdLong(d.kata_kezdet)} óta`:"január 1-jétől"}${splitOk&&sp?`<br>${COLS.map(([g,l])=>`${l.toLowerCase()}: ${ft({ny:totNy,sz:totSz,lem:totLem,bor:totBor}[g])}`).join(" · ")}`:""}</span></div>
