@@ -155,6 +155,13 @@ h3.gap{margin-top:22px}
 .vt .vx[aria-expanded="true"]::before{transform:rotate(90deg)}
 .vt tr.vd>td{background:var(--bg);padding:4px 12px 12px 30px;text-align:left}
 .vt .open{color:var(--warn)}
+.szjawarn{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:8px;border:1px solid var(--warn);border-left:5px solid var(--warn);background:var(--warn-soft);font-size:14px;color:var(--ink)}
+.szjawarn b{color:var(--warn)}
+.at td,.at th{text-align:right}.at th:first-child,.at td:first-child{text-align:left}
+.at td.pos{color:var(--warn);font-weight:600}.at td.neg{color:var(--good);font-weight:600}
+.at tr.ar.has{cursor:pointer}
+@media (max-width:560px){.at td,.at th{padding:8px 6px;font-size:13px}.at tr.ad>td{padding:4px 6px 10px}.at .il th:nth-child(2),.at .il td:nth-child(2),.at .il th:nth-child(5),.at .il td:nth-child(5){display:none}.at th{white-space:normal}.at .il td:nth-child(1){white-space:normal;overflow-wrap:anywhere}}
+.at .il td:nth-child(n+3),.at .il th:nth-child(n+3){text-align:right}
 .tabs{overflow-x:auto;scrollbar-width:none}.tab{white-space:nowrap;flex:none}
 @media (max-width:560px){.tab{padding:10px 10px;font-size:14px}.vt td,.vt th{padding:8px 8px}.vt td:first-child{min-width:0}}
 </style>
@@ -178,7 +185,7 @@ h3.gap{margin-top:22px}
 <main id="app" class="wrap" hidden></main>
 
 <script>
-const PAYLOAD = {"salt": "DByGmaScHoC/LPCS9VBCYw==", "iv": "nf12KGCyeJGczDcL", "iter": 600000, "ct": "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"};
+const PAYLOAD = {"salt": "dMDEeEFYlAV1WWYM4tFFoQ==", "iv": "HdzogIdX5aOT24rj", "iter": 600000, "ct": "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"};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -256,6 +263,7 @@ function render(d){
     <button role="tab" class="tab" id="tb-main" aria-selected="true" aria-controls="tMain">Összesítés</button>
     <button role="tab" class="tab" id="tb-pay" aria-selected="false" aria-controls="tPay">Befolyt bevételek <small>${(d.paid||[]).length}</small></button>
     <button role="tab" class="tab" id="tb-vev" aria-selected="false" aria-controls="tVev">Vevők <small>${vevoList(d).length}</small></button>
+    ${d.afa_data ? `<button role="tab" class="tab" id="tb-afa" aria-selected="false" aria-controls="tAfa">Fizetendő ÁFA</button>` : ""}
   </nav>
 
   <div id="tMain" role="tabpanel" aria-labelledby="tb-main" class="panel">
@@ -333,6 +341,7 @@ function render(d){
 
   <div id="tPay" role="tabpanel" aria-labelledby="tb-pay" class="panel" hidden>${payTab(d)}</div>
   <div id="tVev" role="tabpanel" aria-labelledby="tb-vev" class="panel" hidden>${vevoTab(d)}</div>
+  ${d.afa_data ? `<div id="tAfa" role="tabpanel" aria-labelledby="tb-afa" class="panel" hidden>${afaTab(d)}</div>` : ""}
 
   <footer class="foot">
     <p><strong>Hogyan számolunk?</strong> Átalányadózásnál a bevétel akkor számít, amikor megérkezik. A bevételből ${ktgPct}% költséghányadot vonunk le, a maradék a jövedelem. Az évi jövedelemből ${ft(P.mentes)} (a ${d.year}-es minimálbér éves összegének fele) adómentes. Felette 15% SZJA${hasJar?", 18,5% TB-járulék és 13% szociális hozzájárulási adó":""} a fizetendő.</p>
@@ -374,6 +383,7 @@ function payBlock(d, C, hasJar){
     </div>` : ""}
     <div class="pcard">
       <div><span class="t">SZJA-előleg</span><p>${C.szja > 0 ? "Az idén eddig befolyt bevételed után. Negyedévente kell befizetni, a negyedévet követő hónap 12-ig." : "Eddig nincs fizetendő SZJA: a jövedelmedet még fedezi az évi adómentes rész."}</p></div>
+      <div class="szjawarn" role="note"><b>Fontos: az SZJA-előleg az adófolyószámládon NEM jelenik meg kötelezettségként, azaz tartozásként.</b><span>Az előleget nem kell negyedévente bevallani, ezért a NAV nem írja elő – akkor is meg kell fizetned, ha az adófolyószámlád nullát vagy túlfizetést mutat. Utald a határidőig az alábbi számlaszámra; ha elmarad, késedelmi pótlék, év végén pedig különbözeti bírság is járhat érte.</span></div>
       <div class="prow sum"><span class="lbl">Eddigi befolyt bevételed után fizetendő összesen</span><span class="amt">${ft(C.szja)}</span>${C.szja > 0 ? acct(N.szja) : "<span></span>"}</div>
       ${C.szja > 0 ? `<details class="qd"><summary>Negyedévenkénti bontás</summary>
         <div class="qlist">${C.quarters.map(Q => `<div class="qrow"><span>${QN[Q.q]} negyedév${Q.in_progress ? " <small>(még tart, eddig)</small>" : ""}</span><span class="amt">${ft(Q.szja)}</span><span class="due">${Q.due < d.asOf ? "határidő volt: " : "határidő: "}${hd(Q.due)}</span></div>`).join("")}</div>
@@ -447,12 +457,47 @@ function wireVevo(root, d){
   root.querySelector("#vbody").addEventListener("click", e => { const r = e.target.closest("tr.vr"); if (!r) return; const i = +r.dataset.i; open.has(i) ? open.delete(i) : open.add(i); draw(); });
   q.addEventListener("input", draw); draw();
 }
+function afaTab(d){
+  const A = d.afa_data, f = (A.freq||"Havi").toLowerCase();
+  const per = t => { const m = +t.slice(5,7)-1; return f.startsWith("negyed") ? Math.floor(m/3) : f.startsWith("év") ? 0 : m; };
+  const lastM = +((A.asOf||d.asOf).slice(5,7)) - 1;
+  const n = f.startsWith("negyed") ? Math.floor(lastM/3)+1 : f.startsWith("év") ? 1 : lastM+1;
+  const name = i => f.startsWith("negyed") ? `${QN[i]} negyedév` : f.startsWith("év") ? `${d.year}. év` : HU_MF[i];
+  const endM = i => f.startsWith("negyed") ? i*3+2 : f.startsWith("év") ? 11 : i;
+  const due = i => { const m = endM(i)+1, y = +d.year + (m>11?1:0); return `${y}-${String(m%12+1).padStart(2,"0")}-20`; };
+  const O = (A.out||[]).filter(x => (x.telj||"").startsWith(d.year));
+  const P = Array.from({length:n}, (_,i) => { const o = O.filter(x=>per(x.telj)===i);
+    return {i, o, net: o.reduce((a,x)=>a+x.net,0), vat: o.reduce((a,x)=>a+x.vat,0)}; });
+  const tn = P.reduce((a,p)=>a+p.net,0), tv = P.reduce((a,p)=>a+p.vat,0);
+  const inv = L => L.map(x=>`<tr><td>${esc(x.no)}</td><td class="v">${esc(x.partner)}</td><td>${hd(x.telj)}</td><td>${nf(x.net)}</td><td>${esc(x.kulcs||"")}</td><td>${nf(x.vat)}</td></tr>`).join("");
+  return `<section>
+    <h2>Fizetendő ÁFA</h2>
+    <p class="lead">${esc(A.freq||"Havi")} ÁFA-bevalló vagy. A kiállított számláid ÁFÁ-ja mindig a <b>teljesítés dátuma</b> szerinti időszakba tartozik, attól függetlenül, mikor fizet a vevő. Kattints egy időszakra a számlákért.</p>
+    <section class="tiles" aria-label="ÁFA összesítés" style="margin-bottom:16px">
+      <div class="tile"><span class="k">Adóalap idén</span><span class="v">${ft(tn)}</span><span class="h">a kiállított számláid nettó összege</span></div>
+      <div class="tile"><span class="k">Fizetendő ÁFA idén</span><span class="v">${ft(tv)}</span><span class="h">teljesítés dátuma szerint</span></div>
+    </section>
+    <div class="tbl"><table class="at">
+      <thead><tr><th>Időszak</th><th>Adóalap, Ft</th><th>ÁFA, Ft</th><th class="hide-n">Bevallás, befizetés</th></tr></thead>
+      <tbody>${P.map(p=>{ const has = p.o.length;
+        return `<tr class="ar${has?" has":""}" data-i="${p.i}"><td class="lbl">${has?`<button class="qx" aria-expanded="false">${name(p.i)}</button>`:name(p.i)}</td><td class="num">${p.net?nf(p.net):"–"}</td><td class="num${p.vat?" pos":""}">${p.vat?nf(p.vat):"–"}</td><td class="num hide-n">${hd(due(p.i))}</td></tr>` +
+        (has ? `<tr class="ad" data-i="${p.i}" hidden><td colspan="4"><table class="il"><thead><tr><th>Számla</th><th>Vevő</th><th>Teljesítés</th><th>Adóalap</th><th>Kulcs</th><th>ÁFA</th></tr></thead><tbody>${inv(p.o)}</tbody></table></td></tr>` : ""); }).join("")}</tbody>
+      <tfoot><tr><td class="lbl">Összesen</td><td>${nf(tn)}</td><td>${nf(tv)}</td><td class="hide-n"></td></tr></tfoot>
+    </table></div>
+    <p class="note" style="margin-top:10px">A bevallást és a befizetést a határidő napjáig kell teljesíteni; a pontos összeget a bevallás elkészülte után küldjük.</p>
+  </section>`;
+}
+function wireAfa(root){
+  root.querySelectorAll(".at tr.ar.has").forEach(r => r.addEventListener("click", () => {
+    const b = r.querySelector(".qx"), open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", open);
+    const x = root.querySelector(`.at tr.ad[data-i="${r.dataset.i}"]`); if (x) x.hidden = !open; }));
+}
 function wireTabs(root, d){
-  const tabs = [["tb-main","tMain"],["tb-pay","tPay"],["tb-vev","tVev"]];
+  const tabs = [["tb-main","tMain"],["tb-pay","tPay"],["tb-vev","tVev"],["tb-afa","tAfa"]].filter(([b]) => root.querySelector("#"+b));
   const show = id => tabs.forEach(([b,p]) => { const on = b === id; root.querySelector("#"+b).setAttribute("aria-selected", on); root.querySelector("#"+p).hidden = !on; });
   tabs.forEach(([b]) => root.querySelector("#"+b).addEventListener("click", () => show(b)));
   root.querySelector(".tabs").addEventListener("keydown", e => { if (e.key==="ArrowRight"||e.key==="ArrowLeft") { const cur = tabs.findIndex(([b]) => root.querySelector("#"+b).getAttribute("aria-selected")==="true"); const nx = tabs[(cur+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length][0]; show(nx); root.querySelector("#"+nx).focus(); } });
-  wireVevo(root, d);
+  wireVevo(root, d); wireAfa(root);
   const q = root.querySelector("#pq"), m = root.querySelector("#pm"); if (!q) return;
   const L = (d.paid||[]).slice().sort((a,b) => b.paid.localeCompare(a.paid) || String(b.no).localeCompare(String(a.no)));
   const fold = s => String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
