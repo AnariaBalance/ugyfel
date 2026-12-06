@@ -196,7 +196,7 @@ table.vv tr.priv td{background:var(--bg)}
 </div>
 <main id="app" class="wrap" hidden></main>
 <script>
-const PAYLOAD = {"salt": "p4vbYGSkbHDVwvjG+jQHWw==", "iv": "9ocw5zKYASqHPkoG", "iter": 600000, "ct": "nOXtqJWDh4wwhhs7tXrMb47KmgI9mroedfvtVhi7qPwKRNuEJxAAFzo4SbXVeIbod2852dxEQRaYD/eQ59TYi5neG4kNbZs0+Ig1LrWTKinBfb+GSP2dTlTEbIkUoP+0novhZl+kuXN1pfY8JQN64EmXd6pBJKPrNegAVIZ+GHE8n3soOrSSdrjC4kthxYW1SMKiCi2UhpyH/T/PtHzuB9kY8jcnY9o50WV3GTY30BPm6PnzN3BEveHtIv/jHKdku5iCkWmtRSceDXHTiLHC2X5XhzM2mwgqYTpHenJyhCedRqOJ/pxUk94WrfbIvdB2O6KjwxGq2TtcuLsi+it8NoWG+cYHrqvPe7FvDFAgadAcNhtFhP3sMI2uycOYnj1TDUp4lM8062q1oGb+n6+8JCILIEIsEEdRkpJrsHMcVKANOa6pbQki4Md++iW5j6TSkn01Oyke8akKPIMpnVwKDK+W2uJqptQ2sNzRE6N5CvVGcUmFy7saK3dMSFjIhp7wSgb6rd2lPiSWrpiVr3h6c9D9dMFXIaLwauacLkYJA9FEe6SsmhbNCjpilAXwDTsyh6IfQsgJFO0nec9rKKHdmuCht1IWQDs22WOSYoulmbNMMv9JJ/g4qvtwALTcR3U4g3mbJx869STSpiSakxzOIZQSwq4TJfsgVn51i3oT6bkBeG6HFUdSdGiP0EX76aRPJqMUKm+sva4EqHsKSjjQT0suj3ZJILn5kwrmrS710UH8YEGMrIiSL1ZD/Svx6mtIuWio582vckCpMf8D1rOby33h4v+mKdj/CrNB8ON0bMgRRs1rtBZFmC8pweOzlIz0R6BGm3Ruvj/CM3cIHhGJLl4lNq2JqB/ZmoU="};
+const PAYLOAD = {"salt": "ZqH0uffzjQyDM7R+vCO+yQ==", "iv": "ZoajUSy8oT8pvQVj", "iter": 600000, "ct": "Y5KQSKlMCPJ26f04xaYEcvHkAdWUobtcek/tyofdLgNeIkBvwW1GPmp+3jSZqwTKX4HocnGERfBhCuafyGXasGe6GvYTsC+1v4g9BT5o06/VIKEYXbyTErlf7t7QS5biweWULRDHv5Yn7VfN30KuMcwbgHB/QPYQf9PqWhX0X6GMu7dTbfOgWSvFI8KBrzOqC+L0+YpsMEk34W88/PjBzBaOoN4oUDM+eNVnRZkr0DAqUBsoGTfX78MeCEez39qqRPRqTncHyqdDSYWZv9YYhjviHuWSB3fYFVhFCTIu5YBFQaVyMFGchRXd/i7vO2BmXW70r3n4+COzM4rQ+p04Xk3cTNoVkJgQMU/euS8yokkbQLnwyHiLevfHiGTt0RiEyRtkhj6NA7DaeukxUS9D/zHqVRl/ZlLUFFOWLNGF5cl/u6iiGRu8vUAox6FgT8NutVyUaEoLaN7uix/SLxBLxVhMqvnoomp0MMPPSFm+Q3JJLkk0JWtDRCcgHXVMbw060avUYJZ1lch1BbxClNM41R5sAGVW0KemPy/pv/RpYYGfbIiqeFJSb7PgIOaJt6YpJ8Y/R+qWLDAVzwPJwq5vBp49cfC/9tkqP3saTSwoMBjkCmfn70T/rZngsX+jOadOjjNhMCLKpAFbyPCbcrlZI4+1n0ILtoYwQ4QSlnGqaLeqR7Ztd7Nz/CyRu6nFQrt3LLDjP+5D+oxFApMFv+ZRhz/gQVVRIWt6GXsIT41dP3Xy4y4giYWLrEb6ZUYnRYounOdUHDIwelUaDomMHS44hZUtjRrzTlf461RtZTlhnON2zjFAJ4QqAv22I5vFKSJ4szzqubl3JcDssHgcNjYKlw5ZieY6JBCX8etjD1w="};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -246,7 +246,7 @@ function afaCalc(d, C){
   const projOver = C.proj != null && C.proj > C.keret ? C.proj - C.keret : 0;
   const aProj = C.proj != null ? C.proj + (elotte || 0) : null;
   const rate = C.used / runDays, toHit = rate > 0 ? Math.ceil((AH - aUsed) / rate) : 1e9;
-  const hitD = new Date(D0(d.asOf) + toHit*864e5), hitS = hitD.toISOString().slice(0,10);
+  const hitS = toHit < 4000 ? new Date(D0(d.asOf) + toHit*864e5).toISOString().slice(0,10) : "9999-12-31";
   const hitTxt = aUsed < AH && hitS <= d.year+"-12-31" ? `Az eddigi átlagos ütemben kb. <b>${hdLong(hitS)}</b> körül érnéd el a határt. ` : "";
   return {AHev, elotte, elotteOk, yd, akN, AH, aUsed, aPct, aProj, projOver, hitTxt, left: AH - aUsed};
 }

@@ -1,0 +1,488 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"></head><body><title>Anaria Balance · KATA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
+<style>
+/* Layout: egyoszlopos ügyfélkivonat – következő befizetés, kulcsszámok, keretek, havi diagram, negyedéves bontás, nyitott számlák */
+:root{
+  --bg:#f4f6f7; --surface:#ffffff; --ink:#15232b; --ink-2:#4a5a63; --muted:#76858d;
+  --line:#dde3e6; --accent:#1d5d6b; --accent-soft:#dbe9ec; --warn:#9c4f17; --warn-soft:#f6e7d9; --good:#2e6b3f; --good-soft:#e1efe4;
+  --f-display:"Newsreader", Georgia, "Times New Roman", serif;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-num:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171b; --surface:#16222a; --ink:#e5ecef; --ink-2:#a9b8bf; --muted:#7f9098;
+  --line:#26363f; --accent:#6cb6c4; --accent-soft:#1c3940; --warn:#e3a06a; --warn-soft:#3a2a1d; --good:#7cc08e; --good-soft:#1c3324; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171b; --surface:#16222a; --ink:#e5ecef; --ink-2:#a9b8bf; --muted:#7f9098;
+  --line:#26363f; --accent:#6cb6c4; --accent-soft:#1c3940; --warn:#e3a06a; --warn-soft:#3a2a1d; --good:#7cc08e; --good-soft:#1c3324; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;padding-inline:16px;padding-block:28px 48px}
+.wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+.firm{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:500;font-size:clamp(28px,5vw,40px);line-height:1.12;margin:4px 0 6px;text-wrap:balance}
+h2{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);font-weight:600;margin:0 0 6px}
+.lead{color:var(--ink-2);margin:0 0 14px;max-width:68ch;font-size:14.5px}
+.sub{color:var(--ink-2);margin:0}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.lock{max-width:380px;margin:12vh auto 0;display:flex;flex-direction:column;gap:16px}
+.lock form{display:flex;flex-direction:column;gap:10px}
+.lock label{font-size:13px;color:var(--ink-2)}
+.lock input{font:inherit;font-family:var(--f-num);padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:600;padding:11px 14px;border:0;border-radius:6px;background:var(--accent);color:var(--surface);cursor:pointer}
+details.ux{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin:10px 0}
+details.ux > summary{cursor:pointer;padding:12px 16px;font-weight:600;font-size:15px;list-style:none;display:flex;gap:8px;align-items:center}
+details.ux > summary::-webkit-details-marker{display:none}
+details.ux > summary::before{content:"▸";color:var(--accent);transition:transform .15s;display:inline-block}
+details.ux[open] > summary::before{transform:rotate(90deg)}
+details.ux > summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details.ux > :not(summary){margin:0 12px 12px}
+.note-bank{margin:4px 0 12px;padding:10px 14px;border-radius:8px;background:var(--accent-soft);color:var(--ink);font-size:13.5px}
+.bankmiss{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:8px;border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--warn-soft);font-size:14px}
+.bankmiss b{color:var(--warn)}
+.bankmiss.ok{border-left-color:var(--good);background:var(--good-soft)}
+.bankmiss.ok b{color:var(--good)}
+.err{color:var(--warn);font-size:14px;min-height:1.4em;margin:0}
+.note{font-size:13px;color:var(--muted)}
+/* next payment */
+.next{display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:end;padding:20px 22px;background:var(--accent-soft);border-radius:10px}
+.next .lbl{font-size:13px;color:var(--ink-2);grid-column:1/-1}
+.next .date{font-family:var(--f-display);font-size:clamp(24px,4.4vw,32px);line-height:1.1}
+.next .amt{font-family:var(--f-num);font-size:clamp(22px,4vw,28px);font-weight:500;text-align:right;white-space:nowrap}
+.next .det{grid-column:1/-1;font-size:13.5px;color:var(--ink-2);margin:4px 0 0}
+@media (max-width:520px){.next{grid-template-columns:1fr}.next .amt{text-align:left}}
+/* monthly contribution */
+.pay{display:flex;flex-direction:column;gap:12px;margin-top:-14px}
+.pcard{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:16px 22px;display:flex;flex-direction:column;gap:10px}
+.pcard .t{font-weight:600;font-size:15px}
+.pcard p{margin:0;font-size:13.5px;color:var(--ink-2);max-width:70ch}
+.prow{display:grid;grid-template-columns:minmax(110px,1fr) 140px 250px;gap:4px 18px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.prow .lbl{font-size:14px}
+.prow .amt{font-family:var(--f-num);font-size:17px;font-weight:500;white-space:nowrap;text-align:right}
+.prow.sum .lbl{font-weight:600}
+.prow.sum .amt{font-size:20px}
+.acct{display:flex;align-items:center;gap:8px;justify-content:flex-end;min-width:0}
+.acct code{font-family:var(--f-num);font-size:13px;color:var(--ink-2);user-select:all;white-space:nowrap}
+.cp{font:inherit;font-size:12px;font-weight:600;padding:4px 9px;border-radius:5px;background:var(--accent-soft);color:var(--accent);border:0;cursor:pointer}
+.memo{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--ink-2)}
+.memo code{font-family:var(--f-num);color:var(--ink);user-select:all}
+.qd summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+.qlist{display:flex;flex-direction:column;margin-top:8px}
+.qrow{display:grid;grid-template-columns:minmax(120px,1fr) 140px 250px;gap:4px 18px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.qrow small{color:var(--muted);font-size:12px}
+.qrow .amt{font-family:var(--f-num);text-align:right;white-space:nowrap}
+.qrow .due{font-size:12.5px;color:var(--ink-2);text-align:right}
+@media (max-width:620px){.qrow{grid-template-columns:1fr auto}.qrow .due{grid-column:1/-1;text-align:left}}
+@media (max-width:620px){.prow{grid-template-columns:1fr auto}.prow .acct{grid-column:1/-1;justify-content:flex-start}}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tile{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile .k{font-size:13px;color:var(--ink-2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tile .v{font-family:var(--f-num);font-size:21px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tile .h{font-size:12.5px;color:var(--muted)}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--warn-soft);color:var(--warn)}
+.pill.ok{background:var(--good-soft);color:var(--good)}
+/* meters */
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.meter{display:flex;flex-direction:column;gap:8px;min-width:0}
+.meter .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.meter .t{font-weight:600;font-size:14.5px}
+.meter .top .num{font-size:12.5px;color:var(--ink-2)}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:5px}
+.bar i.over{background:var(--warn)}
+.meter p{margin:0;font-size:13.5px;color:var(--ink-2)}
+/* chart */
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:5px;white-space:nowrap;transform:translate(-50%,-115%)}
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:.02em;background:var(--bg)}
+td{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+td.lbl{font-family:var(--f-body)}
+td.txt{font-family:var(--f-body);white-space:normal;min-width:150px;text-align:left}
+td small{display:block;font-family:var(--f-body);font-size:11.5px;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+tfoot td{font-weight:600;background:var(--bg);border-top:1px solid var(--line);border-bottom:0}
+.two{display:grid;gap:22px}
+.qx{font:inherit;font-weight:500;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;display:inline-flex;gap:6px;align-items:baseline;text-align:left}
+.qx::before{content:"▸";font-size:11px;transition:transform .15s;display:inline-block}
+.qx[aria-expanded="true"]::before{transform:rotate(90deg)}
+tr.mr td{background:var(--bg);font-size:13.5px;color:var(--ink-2)}
+tr.mr td.lbl{padding-left:30px}
+tr.ml > td{background:var(--bg);padding:4px 12px 12px 48px}
+.il{width:100%;border-collapse:collapse;font-size:12.5px}
+.il th,.il td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--line);font-weight:400;color:var(--ink-2)}
+.il th{font-size:11.5px;color:var(--muted)}
+.il th:nth-child(-n+2),.il td:nth-child(-n+2){text-align:left}
+.il td.v{white-space:normal}
+.il tfoot td{text-align:left;color:var(--warn);border-bottom:0}
+@media (max-width:640px){tr.ml > td{padding-left:12px}.il th:nth-child(3),.il td:nth-child(3){display:none}}
+.mark{color:var(--warn)}
+@media (max-width:560px){.hide-n{display:none}}
+h3{font-size:14px;font-weight:600;margin:0 0 8px;color:var(--ink)}
+h3.gap{margin-top:22px}
+.foot{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:18px}
+.foot p{margin:0;max-width:72ch}
+.foot strong{color:var(--ink-2)}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .6s ease}}
+
+.cbar{fill:var(--accent)}
+.cbar.miss{fill:none;stroke:var(--line);stroke-dasharray:3 3}
+.cline{fill:none;stroke:var(--warn);stroke-width:2}
+.kline{stroke:var(--warn);stroke-width:1.5;stroke-dasharray:5 4}
+.ax{font-family:var(--f-body);font-size:11px;fill:var(--muted)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--ink-2);margin-top:8px}
+.leg i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+td.miss{color:var(--muted);font-family:var(--f-body);font-size:13px}
+.warnbox{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:8px;border-left:4px solid var(--warn);background:var(--warn-soft)}
+.warnbox b{color:var(--warn)}
+.infobox{padding:12px 16px;border-radius:8px;background:var(--accent-soft);font-size:14px}
+.info2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.info2{grid-template-columns:1fr}}
+.icard{border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px}
+.icard h3{margin:0 0 8px;font-size:15px}
+.icard ul{margin:0 0 10px;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.icard .calc{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:var(--accent-soft)}
+.icard .calc.warn{background:var(--warn-soft);border-left:3px solid var(--warn)}
+.meter.mini .top{font-size:13px}
+.tile.tw{border-left:4px solid var(--warn);background:var(--warn-soft)}
+.icard .sub2{margin:-4px 0 8px;font-size:13px;color:var(--muted,#5b6470)}
+tr.mr td{font-size:13px}
+tr.mr td.lbl{white-space:normal;min-width:220px}
+@media (max-width:560px){tr.mr td.lbl{min-width:0}th,td{padding:9px 8px}}
+tr.mr td.lbl small{display:inline;margin-left:6px}
+tr.mr.sz td.lbl small{color:var(--ink-2)}
+td.lbl .qx{font-size:14px}
+.split{display:flex;flex-wrap:wrap;gap:4px 14px}
+table.vv td.lbl{white-space:normal;min-width:180px}
+table.wide .hide-w{display:none}
+@media (max-width:560px){table.bolt th,table.bolt td{padding:9px 6px;font-size:13px}}
+table.vv td.lbl small{display:block}
+table.vv tr.priv td{background:var(--bg)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:-12px}
+.tabs button{font:inherit;font-size:14.5px;font-weight:600;background:none;color:var(--ink-2);border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 14px;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.panel{display:flex;flex-direction:column;gap:32px}
+.vctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+#vq{font:inherit;flex:1 1 220px;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;font-weight:600;background:var(--surface);color:var(--ink-2);border:0;border-radius:0;padding:8px 11px;border-left:1px solid var(--line)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.more{margin-top:10px;font:inherit;font-size:13.5px;font-weight:600;background:none;border:0;padding:0;color:var(--accent);cursor:pointer}
+</style>
+<div id="lock" class="lock">
+  <div>
+    <div class="firm">Anaria Balance Kft.</div>
+    <h1>2026. évi KATA-összesítés</h1>
+    <p class="sub"><b>Bevétel és éves keret</b></p>
+    <p class="sub">Ez az oldal jelszóval védett. A jelszót e-mailben küldtük el neked.</p>
+  </div>
+  <form id="f" autocomplete="off">
+    <label for="pw">Jelszó</label>
+    <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+    <button type="submit" id="go">Megnyitás</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <p class="note">Az adatok titkosítva vannak, és csak a te böngésződben nyílnak meg a jelszóval.</p>
+</div>
+<main id="app" class="wrap" hidden></main>
+<script>
+const PAYLOAD = {"salt": "Iwb88DWbATfgFxgHq3lnIA==", "iv": "UBUf4Hq039ofzS/L", "iter": 600000, "ct": "ShQV6fgO4PjtparNMOV6rTfSbHtR/z43Q+DvdDkYQL1pRXzIFStWa0ayelDl1gg0Nn0N/lLbBx/qDn3gaqgvJZz4U5USQLvYY+W45Q24kc7Xw4uO2dyGxhVDGYYPS1rNERordIwQGanIoIcDDKPQ6Sw4nLIF1I+avL5dt7znOIlIFSRd0pvBnqRBLBoMr2P9lidD1re80CEMph3CDBSY0liKx33XkrHvKn+jmskiJkTXiSKqQG3yg0umSalTco73wBrQcHTyCWzM1W9zChOIv3fvC3uQSyRfG3pkqxD+7wN6cisaZV7bJuPc5E7+m6fKcvf6sm6mq9PtKf/fGdVgiWqSNKGENDC7D1qcbo4oXIBJ2poS9aE3/E4FmV2Uj69L806Ae66g+Bf6W3VfWVOelLF1ANWRpFbuBRoqufvWrJ50TTZaVlV9Yk7F8sDN2D0C5KGnRzdfDnRShHqG2owX9rEMtD1pvLWosldNo3Yu6q9UV9AKko/dccGyFrAchPWktOX7HdeGe/Wz88UqMEeUfkSTds+hpGiO7YK7FLV0u4/eQw=="};
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function decrypt(pw){
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:b64(PAYLOAD.salt), iterations:PAYLOAD.iter, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(PAYLOAD.iv)}, key, b64(PAYLOAD.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+document.getElementById("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = document.getElementById("go"), err = document.getElementById("err");
+  btn.disabled = true; btn.textContent = "Megnyitás…"; err.textContent = "";
+  let data;
+  try { data = await decrypt(document.getElementById("pw").value.trim()); }
+  catch(x){ err.textContent = "Hibás jelszó. Ellenőrizd, majd próbáld újra."; btn.disabled = false; btn.textContent = "Megnyitás"; return; }
+  document.getElementById("lock").hidden = true;
+  const app = document.getElementById("app"); app.hidden = false;
+  render(data, app);
+});
+if (PAYLOAD.plain) queueMicrotask(() => { document.getElementById("lock").hidden = true; const app = document.getElementById("app"); app.hidden = false; render(PAYLOAD.plain, app); });
+const nf = n => Math.round(n).toLocaleString("hu-HU").replace(/\u00a0| /g,"\u202f");
+const ft = n => nf(n) + " Ft";
+const pc = x => (Math.round(x*10)/10).toLocaleString("hu-HU") + "%";
+const HU_M = ["jan.","febr.","márc.","ápr.","máj.","jún.","júl.","aug.","szept.","okt.","nov.","dec."];
+const HU_MF = ["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];
+const hdLong = s => { const [y,m,d] = s.split("-"); return `${y}. ${HU_MF[+m-1]} ${+d}.`; };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function calc(d){
+  const asM = +d.asOf.slice(5,7);            // a folyó hónap (1-12)
+  const st = d.kata_kezdet && d.kata_kezdet.slice(0,4) == String(d.year) ? +d.kata_kezdet.slice(5,7) - 1 : 0;  // első katás hónap indexe
+  const keret = d.keret_ev * d.kata_honapok / 12;
+  const missing = d.months.slice(0, asM).map((v,i)=>v==null && i>=st?i:-1).filter(i=>i>=0);
+  const used = d.months.reduce((a,v)=>a+(v||0),0);
+  let cum = 0; const cumul = d.months.map(v => cum += (v||0));
+  const elapsed = Math.max(asM - 1 - st + (+d.asOf.slice(8,10))/31, 1);
+  const proj = (missing.length || d.ugyfel_megj) ? null : used / elapsed * d.kata_honapok;
+  return {asM, st, keret, used, left: keret-used, pct: used/keret*100, missing, cumul, proj};
+}
+function afaCalc(d, C){
+  const AHev = d.afa_hatar || 20000000, elotte = d.afa_elotte, elotteOk = elotte != null || !C.st;
+  // év közben kezdett vállalkozásnál az ÁFA-határ időarányos (a kezdés napjától az év végéig)
+  const yd = (+d.year % 4 === 0) ? 366 : 365, D0 = s => Date.UTC(+s.slice(0,4), +s.slice(5,7)-1, +s.slice(8,10));
+  const akN = d.afa_kezdet ? (D0(d.year+"-12-31") - D0(d.afa_kezdet))/864e5 + 1 : yd;
+  const AH = Math.round(AHev * akN / yd);
+  const runDays = (D0(d.asOf) - D0(d.afa_kezdet || d.year+"-01-01"))/864e5 + 1;
+  const aUsed = C.used + (elotte || 0), aPct = aUsed / AH * 100;
+  const projOver = C.proj != null && C.proj > C.keret ? C.proj - C.keret : 0;
+  const aProj = C.proj != null ? C.proj + (elotte || 0) : null;
+  const rate = C.used / runDays, toHit = rate > 0 ? Math.ceil((AH - aUsed) / rate) : 1e9;
+  const hitS = toHit < 4000 ? new Date(D0(d.asOf) + toHit*864e5).toISOString().slice(0,10) : "9999-12-31";
+  const hitTxt = aUsed < AH && hitS <= d.year+"-12-31" ? `Az eddigi átlagos ütemben kb. <b>${hdLong(hitS)}</b> körül érnéd el a határt. ` : "";
+  return {AHev, elotte, elotteOk, yd, akN, AH, aUsed, aPct, aProj, projOver, hitTxt, left: AH - aUsed};
+}
+function svgAxis(W,H,L,R,T,B,top,fmt){
+  const ih=H-T-B, y=v=>T+ih-v/top*ih; let s="";
+  [0,.25,.5,.75,1].forEach(f=>{const v=top*f; s+=`<text class="ax" x="${L-6}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text><line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`;});
+  return [s,y];
+}
+function nice(v){ const e=Math.pow(10,Math.floor(Math.log10(v))); for (const m of [1,2,2.5,4,5,10]) if (m*e>=v) return m*e; return 10*e; }
+const fmtM = v => (v>=1e6? (v/1e6).toLocaleString("hu-HU",{maximumFractionDigits:1})+" M" : v>0? Math.round(v/1000)+" e" : "0");
+function barChart(d, C){
+  const W=720,H=220,L=56,R=12,T=12,B=26,iw=W-L-R,bw=iw/12;
+  const top = nice(Math.max(...d.months.map(v=>v||0), 100000));
+  const [ax,y] = svgAxis(W,H,L,R,T,B,top,fmtM);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Havi bevétel">${ax}`;
+  d.months.forEach((v,i)=>{ const x=L+i*bw+bw*.2, w=bw*.6, base=y(0);
+    if (i<C.st) {}
+    else if (i<C.asM && v==null) s+=`<rect class="cbar miss" x="${x}" y="${y(top*.25)}" width="${w}" height="${base-y(top*.25)}" rx="2"><title>${HU_MF[i]}: még nincs rögzítve</title></rect>`;
+    else if (v!=null) s+=`<rect class="cbar" x="${x}" y="${y(v)}" width="${w}" height="${Math.max(base-y(v),0)}" rx="2"><title>${HU_MF[i]}: ${ft(v)}</title></rect>`;
+    s+=`<text class="ax" x="${L+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${HU_M[i]}</text>`; });
+  return s+`</svg>`+(C.missing.length?`<div class="leg"><span><i style="border:1px dashed var(--muted);background:none"></i>még nincs rögzítve</span></div>`:"");
+}
+function cumChart(d, C){
+  const W=720,H=220,L=56,R=12,T=12,B=26,iw=W-L-R,bw=iw/12;
+  const top = nice(Math.max(C.keret, ...C.cumul)*1.02);
+  const [ax,y] = svgAxis(W,H,L,R,T,B,top,fmtM);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Év eleje óta összegyűlt bevétel a kerethez képest">${ax}`;
+  HU_M.forEach((m,i)=>{ s+=`<text class="ax" x="${L+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${m}</text>`; });
+  const pts=C.cumul.slice(0,C.asM).map((v,i)=>i<C.st?null:`${L+i*bw+bw/2},${y(v)}`).filter(Boolean).join(" ");
+  s+=`<line class="kline" x1="${L}" x2="${W-R}" y1="${y(C.keret)}" y2="${y(C.keret)}"/><polyline class="cline" points="${pts}"/>`;
+  C.cumul.slice(0,C.asM).forEach((v,i)=>{ if (i<C.st) return; s+=`<circle cx="${L+i*bw+bw/2}" cy="${y(v)}" r="3.5" fill="var(--warn)"><title>${HU_MF[i]} végéig: ${ft(v)}</title></circle>`; });
+  return s+`</svg><div class="leg"><span><i style="background:var(--warn);height:3px"></i>összesen az év elejétől</span><span><i style="border-top:2px dashed var(--warn);background:none;height:0"></i>éves keret (${ft(C.keret)})</span></div>`;
+}
+function monthsTxt(L){ const ok = L.every((v,i)=>i===0||v===L[i-1]+1); return ok && L.length>2 ? `${HU_MF[L[0]]}–${HU_MF[L[L.length-1]]}i` : L.map(i=>HU_MF[i]+"i").join(", "); }
+function render(d, app){
+  const C = calc(d);
+  // következő esedékesség: a hónap 12-éig az előző havi adó, utána a folyó havi (köv. hó 12.)
+  const day = +d.asOf.slice(8,10), early = day <= 12;
+  const taxM = early ? (C.asM + 10) % 12 : C.asM - 1;          // melyik hónap adója (0-11)
+  const dueM = early ? C.asM - 1 : C.asM % 12, dueY = (!early && C.asM === 12) ? +d.year + 1 : +d.year;
+  const meterCls = C.pct >= 100 ? "over" : "";
+  const over = C.used - C.keret;
+  const status = C.pct >= 100
+    ? `<section class="warnbox" role="note"><b>Túllépted az éves keretet</b><span>A keret feletti ${ft(over)} bevétel után 40%-os különadót kell fizetni (${ft(over*0.4)}). Kérlek, keress minket mielőbb.</span></section>`
+    : C.pct >= 80
+    ? `<section class="warnbox" role="note"><b>Közel vagy az éves kerethez</b><span>Már csak ${ft(C.left)} bevételt szerezhetsz az év végéig. A keret feletti rész után 40% különadó jár – ha várhatóan túllépnéd, beszéljünk.</span></section>` : "";
+  const note = d.ugyfel_megj ? `<section class="infobox" role="note">${esc(d.ugyfel_megj)}</section>` : "";
+  const miss = C.missing.length
+    ? `<section class="infobox" role="note">A ${monthsTxt(C.missing)} bevételeidet még rögzítjük, ezért az összesítő egyelőre <b>nem teljes</b>. Hamarosan frissítjük.</section>` : "";
+  const proj = C.proj != null ? `<div class="tile"><span class="k">Várható éves bevétel</span><span class="v">${ft(C.proj)}</span><span class="h">ha az eddigi ütemben folytatódik</span></div>` : "";
+  const T = d.tetelek || [], isPg = T.some(t=>t.t==="pg");
+  const nyLbl = isPg ? "Pénztárgép" : "Nyugta";
+  const SRC = {ny:"Nyugtaprogram (napi összesítő)", pg:"Pénztárgép (napi zárás)", tomb:"Nyugtatömb", sz:"Számla", lem:"Bolt lemondási díjak (havi összesen)", bor:"Borravalók (havi összesen)"};
+  const FIZ = {transfer:"átutalás", card:"bankkártya", cash:"készpénz"};
+  const WD = ["vas.","hétfő","kedd","szerda","csüt.","péntek","szomb."];
+  const dLbl = s => { const dt = new Date(s+"T12:00:00"); return `${HU_M[+s.slice(5,7)-1]} ${+s.slice(8,10)}. <small>${WD[dt.getDay()]}</small>`; };
+  // forrásoszlopok: nyugta/pénztárgép, számla, lemondási díj, borravaló – csak amelyikben van adat
+  const grp = t => t.t==="sz" ? "sz" : t.t==="lem" ? "lem" : t.t==="bor" ? "bor" : "ny";
+  const COLS = [["ny",nyLbl],["sz","Számla"],["lem","Lemondási díj"],["bor","Borravaló"]].filter(([g])=>T.some(t=>grp(t)===g && t.o));
+  const sum = (f) => T.filter(f).reduce((a,t)=>a+t.o,0);
+  const totNy = sum(t=>grp(t)==="ny"), totSz = sum(t=>grp(t)==="sz"), totLem = sum(t=>grp(t)==="lem"), totBor = sum(t=>grp(t)==="bor");
+  const splitOk = Math.abs(totNy + totSz + totLem + totBor - C.used) < 1;
+  const sp = COLS.length > 1;   // csak akkor bontunk oszlopokra, ha egynél több forrás van
+  const nc = sp ? COLS.length + 3 : 3;
+  const rows = d.months.map((v,i)=>{ if ((i >= C.asM || i < C.st) && v == null) return "";
+    const mt = T.filter(t=>+t.d.slice(5,7)-1===i && (t.o || t.n));
+    const parts = COLS.map(([g])=>mt.filter(t=>grp(t)===g).reduce((a,t)=>a+t.o,0));
+    const ok = v != null && Math.abs(parts.reduce((a,x)=>a+x,0) - v) < 1;
+    const name = `${HU_MF[i]}${i===C.asM-1?" <small>folyamatban</small>":""}`;
+    const lbl = mt.length ? `<button class="qx" aria-expanded="false" data-m="${i}">${HU_MF[i]}</button>${i===C.asM-1?" <small>folyamatban</small>":""}` : name;
+    const head = `<tr><td class="lbl">${lbl}</td>${v==null?`<td class="miss" colspan="${nc-1}">még nincs rögzítve</td>`:`${sp?parts.map(x=>`<td>${ok&&x?ft(x):"–"}</td>`).join(""):""}<td><b>${ft(v)}</b></td><td class="hide-n hide-w">${ft(C.cumul[i])}</td><td class="hide-n hide-w">${pc(C.cumul[i]/C.keret*100)}</td>`}</tr>`;
+    const det = mt.map(t=>{ const desc = t.t==="sz" ? `${esc(t.sz)} · ${esc(t.v)}${t.f?` · ${FIZ[t.f]||esc(t.f)}`:""}` : `${SRC[t.t]}${t.n?` · ${t.n} nyugta`:""}${t.src==="xls"?" · havi kimutatásból":""}`;
+      return `<tr class="mr${t.t==="sz"?" sz":""}" data-m="${i}" hidden><td class="lbl">${dLbl(t.d)}<small>${t.t==="sz"?"Számla: ":""}${desc}</small></td>${sp?COLS.map(([g])=>`<td>${grp(t)===g?ft(t.o):""}</td>`).join("")+"<td></td>":`<td>${ft(t.o)}</td>`}<td class="hide-n hide-w"></td><td class="hide-n hide-w"></td></tr>`; }).join("");
+    return head + det; }).join("");
+  // vevőnkénti összesítés: számlák vevőnként, a nyugtás/pénztárgépes forgalom magánszemélyeknek
+  const byV = {};
+  T.filter(t=>t.t==="sz").forEach(t=>{ const k=(t.v||"ismeretlen vevő").trim(); const e=byV[k]||(byV[k]={n:0,o:0,last:""}); e.n++; e.o+=t.o; if (t.d>e.last) e.last=t.d; });
+  const vl = Object.entries(byV).sort((a,b)=>b[1].o-a[1].o);
+  const privO = totNy, privN = T.filter(t=>grp(t)==="ny").reduce((a,t)=>a+(t.n||0),0);
+  const vTot = privO + totSz + totLem + totBor;
+  const share = o => !vTot ? "–" : (o > 0 && o/vTot*100 < 0.05) ? "<0,1%" : pc(o/vTot*100);
+  const VR = [
+    ...(privO?[{k:"Magánszemélyek", sub:`${isPg?"pénztárgép":"nyugta"}${privN?` · ${nf(privN)} nyugta`:""}`, o:privO, priv:true}]:[]),
+    ...(totLem?[{k:"Bolt – lemondási díjak", sub:"havonta egy összegben", o:totLem, priv:true}]:[]),
+    ...(totBor?[{k:"Borravalók", sub:"havonta egy összegben", o:totBor, priv:true}]:[]),
+    ...vl.map(([k,e])=>({k, sub:`${e.n} számla · utolsó: ${hdLong(e.last)}`, o:e.o, n:e.n}))];
+  const vevok = vTot ? `
+  <section>
+    <h2>Bevétel vevőnként</h2>
+    <p class="lead">${vl.length ? `Kiállított számláid vevőnként összesítve${privO?`, mellette a ${isPg?"pénztárgépes":"nyugtás"} forgalmad, ami magánszemélyektől származik`:""}.` : `Idén minden bevételed ${isPg?"pénztárgépes":"nyugtás"} forgalom magánszemélyektől; számlát ${d.year}-ban még nem állítottál ki.`}</p>
+    <div class="vctl">
+      <input id="vq" type="search" placeholder="Keresés vevőre…" aria-label="Keresés vevőre" autocomplete="off">
+      <div class="seg" role="group" aria-label="Sorrend">
+        <button data-s="o-" aria-pressed="true">Összeg ↓</button><button data-s="o+" aria-pressed="false">Összeg ↑</button><button data-s="a+" aria-pressed="false">A–Z</button><button data-s="a-" aria-pressed="false">Z–A</button>
+      </div>
+    </div>
+    <div class="tbl"><table class="vv"><thead><tr><th>Vevő</th><th>Bevétel</th><th class="hide-n">Arány</th></tr></thead><tbody id="vbody"></tbody>
+    <tfoot><tr><td class="lbl" id="vfootl"></td><td id="vfoot"></td><td class="hide-n" id="vfootp"></td></tr></tfoot></table></div>
+    ${Math.abs(vTot - C.used) > 1 ? `<p class="lead" style="margin-top:10px">A ${ft(C.used - vTot)} különbözet kézzel rögzített havi összegekből jön, ezeknél nincs vevőnkénti bontás.</p>` : ""}
+  </section>` : "";
+  // tájékoztató: mi jár a KATA-keret és az alanyi ÁFA-mentességi határ túllépésével (ügyfelenként bekapcsolható)
+  let infoSec = "";
+  const A = d.tajekoztato ? afaCalc(d, C) : null;
+  if (d.tajekoztato) {
+    const {AHev, elotte, elotteOk, yd, akN, AH, aUsed, aPct, aProj, projOver, hitTxt} = A;
+    infoSec = `
+  <section>
+    <h2>Mi történik, ha túllépnéd a keretet?</h2>
+    <div class="info2">
+      <div class="icard">
+        <h3>KATA-keret (${ft(C.keret)})</h3>
+        <ul>
+          <li><b>Nem esel ki a KATA-ból</b>, a keret túllépése miatt nem szűnik meg a kisadózói státuszod.</li>
+          <li>A keret feletti bevétel után <b>40% különadót</b> kell fizetni: minden 100 000 Ft túllépés 40 000 Ft adó.</li>
+          <li>A különadót a következő év <b>február 25-éig</b> kell bevallani és befizetni (a ${+d.year}. évit ${+d.year+1}. február 25-ig). A bevallást mi készítjük el.</li>
+          <li>A havi ${ft(d.havi_ado)} tételes adót ettől függetlenül tovább kell fizetni.</li>
+          <li>Ha a KATA év közben megszűnik, a különadót a megszűnéstől számított 30 napon belül kell befizetni.</li>
+        </ul>
+        ${C.used > C.keret ? `<p class="calc warn">Eddig ${ft(C.used - C.keret)} a túllépés, ez <b>${ft((C.used - C.keret)*0.4)}</b> különadó.</p>`
+          : projOver ? `<p class="calc warn">Ha az eddigi ütemben folytatod, kb. ${ft(projOver)}-tal lépheted túl a keretet. Ez körülbelül <b>${ft(projOver*0.4)}</b> különadó lenne ${+d.year+1}. február 25-ig.</p>`
+          : `<p class="calc">Az eddigi ütem alapján a keret alatt maradsz.</p>`}
+      </div>
+      <div class="icard">
+        <h3>Alanyi ÁFA-mentesség (${ft(AH)})</h3>
+        ${d.afa_kezdet?`<p class="sub2">Mivel a vállalkozásodat ${hdLong(d.afa_kezdet)} indítottad, a ${ft(AHev)}-os éves határ időarányos része vonatkozik rád: ${ft(AHev)} × ${akN}/${yd} nap.</p>`:""}
+        <ul>
+          <li>Amíg a ${+d.year}. évi bevételed nem éri el a ${ft(AH)}-ot, nem kell áfát felszámolnod${d.bolt&&d.bolt.length?" a fuvarokra":""}.</li>
+          ${d.afa_kezdet?`<li>A határ a ${+d.year}. évi <b>teljes bevételedre</b> vonatkozik (pénztárgép, számlák, lemondási díjak, borravalók együtt), és <b>nem azonos a KATA-kerettel</b>: attól függetlenül kell figyelni.</li>`
+            : C.st ? `<li>Ez a határ <b>az egész naptári évre</b> szól: a KATA előtti ${+d.year}. évi vállalkozói bevételed is beleszámít.</li>`
+            : `<li>Ez a határ <b>az egész naptári évre</b> (január 1. – december 31.) szól, és <b>nem azonos a KATA-kerettel</b>: attól függetlenül kell figyelni.</li>`}
+          <li>Ha túllépnéd, <b>már a túllépést okozó ${d.bolt&&d.bolt.length?"fuvartól":"eladástól"}</b> áfakörös leszel: áfát kell fizetni (általában 27%-ot). Ha az áraidat nem emeled, ez a bevételed kb. 21%-a (27/127).</li>
+          <li>Ilyenkor 15 napon belül be kell jelenteni a NAV-nak, és áfabevallást kell beadni. Az alanyi mentességet utána főszabály szerint a megszűnést követő második év végéig nem lehet újra választani.</li>
+          ${d.bolt&&d.bolt.length?`<li>A Bolt-jutalék utáni fordított áfa ettől független, azt most is fizetned kell.</li>`:""}
+        </ul>
+        <div class="meter mini"><div class="top"><span class="t">${pc(aPct)}</span><span class="num">${ft(aUsed)} / ${ft(AH)}</span></div>
+        <div class="bar"><i class="${aPct>=100?"over":""}" style="width:${Math.min(aPct,100)}%"></i></div></div>
+        ${!elotteOk ? `<p class="calc">A KATA előtti, ${hdLong(d.kata_kezdet)} előtti ${+d.year}. évi bevételedet még rögzítjük, ezért az ÁFA-határhoz mért összeg egyelőre <b>csak a katás időszakot</b> tartalmazza.</p>`
+          : aPct >= 100 ? `<p class="calc warn"><b>Elérted az ÁFA-mentességi határt.</b> Kérlek, azonnal keress minket.</p>`
+          : aProj != null && aProj >= AH ? `<p class="calc warn"><b>Figyelem:</b> még ${ft(AH - aUsed)} fér bele. ${hitTxt}Keress minket, mielőtt túllépnéd!</p>`
+          : `<p class="calc">Még ${ft(AH - aUsed)} fér bele az év végéig.</p>`}
+      </div>
+    </div>
+    <p class="lead" style="margin-top:10px">Ha úgy látod, hogy közeledsz valamelyik határhoz, szólj időben, és átbeszéljük a lehetőségeket.</p>
+  </section>`;
+  }
+  const B = d.bolt || [], RC = d.forditott_afa_kulcs || 0.27;
+  const rcDue = ym => { const [y,m] = ym.split("-").map(Number); const ny = m===12?y+1:y, nm = m===12?1:m+1; return `${ny}-${String(nm).padStart(2,"0")}-20`; };
+  const rcNext = B.map(b=>({...b, afa: Math.round(b.jutalek*RC), due: rcDue(b.ho)})).filter(b=>b.due >= d.asOf).sort((a,b)=>a.due<b.due?-1:1)[0];
+  const boltSec = B.length ? `
+  <section>
+    <h2>Bolt-jutalék és fordított ÁFA</h2>
+    <p class="lead">A Bolt (Észtország) havi rendszerhasználati díja (a jutalék, a Bolt-kampányokkal csökkentve) után neked kell megfizetned a ${Math.round(RC*100)}%-os áfát (fordított adózás). Ez költség, a KATA-bevételedet nem csökkenti és nem is növeli.</p>
+    <div class="tbl"><table class="bolt"><thead><tr><th>Hónap</th><th class="hide-n">Bolt-számla</th><th>Jutalék</th><th>Ford. ÁFA</th><th>Határidő</th></tr></thead><tbody>
+      ${B.map(b=>`<tr><td class="lbl">${HU_MF[+b.ho.slice(5,7)-1]}${b.reszleges?` <small>${+b.reszleges.slice(8,10)}-ig</small>`:""}</td><td class="hide-n">${esc(b.szamla||"még nincs számla")}</td><td>${ft(b.jutalek)}${b.kampany?`<br><small>${nf(b.jutalek_app||b.jutalek+b.kampany)} − ${nf(b.kampany)} kampány</small>`:""}</td><td><b>${ft(Math.round(b.jutalek*RC))}</b></td><td>${HU_M[+rcDue(b.ho).slice(5,7)-1]} ${+rcDue(b.ho).slice(8,10)}.</td></tr>`).join("")}
+    </tbody><tfoot><tr><td class="lbl">Összesen</td><td class="hide-n"></td><td>${ft(B.reduce((a,b)=>a+b.jutalek,0))}</td><td>${ft(B.reduce((a,b)=>a+Math.round(b.jutalek*RC),0))}</td><td></td></tr></tfoot></table></div>
+  </section>` : "";
+  app.innerHTML = `
+  <header>
+    <div class="firm">Anaria Balance Kft. · ${d.year}. évi KATA-összesítés</div>
+    <h1>${esc(d.name)}</h1>
+    <p class="sub">Állapot: ${hdLong(d.asOf)} · kisadózó (KATA)</p>
+  </header>
+  ${vevok?`<nav class="tabs" role="tablist"><button role="tab" id="tb1" aria-selected="true" aria-controls="p1">Összesítés</button><button role="tab" id="tb2" aria-selected="false" aria-controls="p2">Bevétel vevőnként</button></nav>`:""}
+  <div id="p1" class="panel" role="tabpanel">
+  ${miss}
+  ${note}
+  ${status}
+  <section class="next" aria-label="Következő befizetés">
+    <span class="lbl">Következő KATA-befizetés · ${HU_MF[taxM]}i tételes adó</span>
+    <span class="date">${dueY}. ${HU_MF[dueM]} 12.</span>
+    <span class="amt">${ft(d.havi_ado)}</span>
+    <p class="det">A tételes adó havonta fix összeg, nem függ a bevételtől. Ha a 12-e nem munkanap, a következő munkanap a határidő.${rcNext?`<br><b>Fordított ÁFA a Bolt ${HU_MF[+rcNext.ho.slice(5,7)-1]}i jutaléka után: ${ft(rcNext.afa)}, határidő: ${hdLong(rcNext.due)}</b>`:""}</p>
+  </section>
+  <section class="tiles" aria-label="Összesítés">
+    <div class="tile"><span class="k">Bevétel ${d.year}-ban eddig</span><span class="v">${ft(C.used)}</span><span class="h">${C.missing.length?"a már rögzített hónapokból":C.st?`${hdLong(d.kata_kezdet)} óta`:"január 1-jétől"}${splitOk&&sp?`<br>${COLS.map(([g,l])=>`${l.toLowerCase()}: ${ft({ny:totNy,sz:totSz,lem:totLem,bor:totBor}[g])}`).join(" · ")}`:""}</span></div>
+    <div class="tile"><span class="k">Éves KATA-keret</span><span class="v">${ft(C.keret)}</span><span class="h">${d.kata_honapok<12?`${d.kata_honapok} katás hónap × 1,5 millió Ft${d.kata_kezdet?` (${hdLong(d.kata_kezdet)} óta katás)`:""}`:"havonta 1,5 millió Ft"}${A?`<br>${C.left>0?`még ${ft(C.left)} fér bele (${pc(C.pct)} felhasználva)`:"<b>túllépve!</b>"}`:""}</span></div>
+    ${A?"":`<div class="tile"><span class="k">Még felhasználható</span><span class="v">${ft(Math.max(C.left,0))}</span><span class="h">az év végéig</span></div>`}
+    ${A?`<div class="tile${A.aPct>=80?" tw":""}"><span class="k">Alanyi ÁFA-keret</span><span class="v">${ft(A.AH)}</span><span class="h">${A.aPct>=100?"<b>túllépve!</b>":`még ${ft(A.left)} fér bele (${pc(A.aPct)} felhasználva)`}${d.afa_kezdet?`<br>időarányosan, ${hdLong(d.afa_kezdet)} óta`:""}</span></div>`:""}
+    ${proj}
+  </section>
+  <section>
+    <h2>Éves keret felhasználása</h2>
+    <div class="meter"><div class="top"><span class="t">${pc(C.pct)} felhasználva</span><span class="num">${ft(C.used)} / ${ft(C.keret)}</span></div>
+    <div class="bar"><i class="${meterCls}" style="width:${Math.min(C.pct,100)}%"></i></div>
+    <p>${d.kata_honapok<12?`Mivel nem az egész évben vagy katás, a 18 millió Ft-os éves keretnek csak a katás hónapokra eső része illet meg: havonta 1,5 millió Ft, a megkezdett hónap is egésznek számít. `:""}A keret feletti bevétel után 40%-os különadót kell fizetni, ezért érdemes figyelni, hogy hol tartasz.</p></div>
+  </section>
+  ${infoSec}
+  <section>
+    <h2>Havi bevétel</h2>
+    <div class="chart">${barChart(d, C)}</div>
+  </section>
+  <section>
+    <h2>Összesen az év elejétől</h2>
+    <p class="lead">Ahogy a bevételed gyűlik az évben, a vonal közelít a keret szaggatott vonalához. Amíg alatta marad, minden rendben.</p>
+    <div class="chart">${cumChart(d, C)}</div>
+  </section>
+  <section>
+    <h2>Havi bontás</h2>
+    <p class="lead">Kattints egy hónapra a napi bontáshoz.${sp?` A ${nyLbl.toLowerCase()}es bevétel a ${isPg?"pénztárgép napi zárásaiból":"nyugtákból"}${totSz?", a számlás bevétel a kiállított számláidból (a teljesítés napján)":""}${totLem||totBor?", a Bolt lemondási díjai és a borravalók havonta egy összegben, a hónap utolsó napján":""} szerepelnek.`:""}</p>
+    <div class="tbl"><table class="${COLS.length>2?"wide":""}"><thead><tr><th>Hónap</th>${sp?COLS.map(([,l])=>`<th>${l}</th>`).join(""):""}<th>Havi bevétel</th><th class="hide-n hide-w">Év elejétől</th><th class="hide-n hide-w">Keretből</th></tr></thead><tbody>${rows}</tbody>
+    <tfoot><tr><td class="lbl">Összesen</td>${sp?COLS.map(([g])=>`<td>${splitOk?ft({ny:totNy,sz:totSz,lem:totLem,bor:totBor}[g]):""}</td>`).join(""):""}<td>${ft(C.used)}</td><td class="hide-n hide-w"></td><td class="hide-n hide-w">${pc(C.pct)}</td></tr></tfoot></table></div>
+  </section>
+  ${boltSec}
+  </div>
+  ${vevok?`<div id="p2" class="panel" role="tabpanel" hidden>${vevok}</div>`:""}
+  <footer class="foot">
+    <p><strong>Honnan származnak az adatok?</strong> A NAV-hoz beküldött adatokból (napi nyugta-összesítők, pénztárgép-zárások, számlák), illetve a könyvelésből. Ha valamelyik összeg nem stimmel, szólj nekünk.</p>
+    <p><strong>Fontos KATA-szabály:</strong> katásként csak magánszemélynek számlázhatsz (kivéve a taxisokat). Ha cégnek vagy egyéni vállalkozónak állítanál ki számlát, előtte keress minket.</p>
+    <p>Anaria Balance Kft. · utolsó frissítés: ${hdLong(d.asOf)}</p>
+  </footer>`;
+  const tb1 = app.querySelector("#tb1"), tb2 = app.querySelector("#tb2");
+  if (tb1) {
+    const show = n => { tb1.setAttribute("aria-selected", n===1); tb2.setAttribute("aria-selected", n===2);
+      app.querySelector("#p1").hidden = n!==1; app.querySelector("#p2").hidden = n!==2; window.scrollTo({top:0}); };
+    tb1.addEventListener("click", ()=>show(1)); tb2.addEventListener("click", ()=>show(2));
+    let vs = "o-";
+    const coll = new Intl.Collator("hu", {sensitivity:"base"});
+    const norm = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+    const drawV = () => {
+      const q = norm(app.querySelector("#vq").value.trim());
+      let L = VR.filter(r => !q || norm(r.k).includes(q));
+      L.sort((a,b)=> vs==="o-" ? b.o-a.o : vs==="o+" ? a.o-b.o : vs==="a+" ? coll.compare(a.k,b.k) : coll.compare(b.k,a.k));
+      app.querySelector("#vbody").innerHTML = L.length ? L.map(r=>`<tr${r.priv?' class="priv"':""}><td class="lbl">${esc(r.k)}<small>${r.sub}</small></td><td>${ft(r.o)}</td><td class="hide-n">${share(r.o)}</td></tr>`).join("")
+        : `<tr><td class="lbl" colspan="3">Nincs ilyen nevű vevő.</td></tr>`;
+      const so = L.reduce((a,r)=>a+r.o,0), nv = L.filter(r=>!r.priv).length;
+      app.querySelector("#vfootl").innerHTML = `${q?"Találatok":"Összesen"}${nv?` <small>${nv} vevő</small>`:""}`;
+      app.querySelector("#vfoot").textContent = ft(so); app.querySelector("#vfootp").textContent = share(so);
+    };
+    app.querySelector("#vq").addEventListener("input", drawV);
+    app.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click", ()=>{ vs = b.dataset.s;
+      app.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed", x===b)); drawV(); }));
+    drawV();
+  }
+  app.querySelectorAll("button.qx[data-m]").forEach(b=>b.addEventListener("click", ()=>{
+    const open = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", open);
+    app.querySelectorAll(`tr.mr[data-m="${b.dataset.m}"]`).forEach(r=>r.hidden = !open); }));
+}
+
+</script></body></html>
