@@ -196,7 +196,7 @@ table.vv tr.priv td{background:var(--bg)}
 </div>
 <main id="app" class="wrap" hidden></main>
 <script>
-const PAYLOAD = {"salt": "Iwb88DWbATfgFxgHq3lnIA==", "iv": "UBUf4Hq039ofzS/L", "iter": 600000, "ct": "ShQV6fgO4PjtparNMOV6rTfSbHtR/z43Q+DvdDkYQL1pRXzIFStWa0ayelDl1gg0Nn0N/lLbBx/qDn3gaqgvJZz4U5USQLvYY+W45Q24kc7Xw4uO2dyGxhVDGYYPS1rNERordIwQGanIoIcDDKPQ6Sw4nLIF1I+avL5dt7znOIlIFSRd0pvBnqRBLBoMr2P9lidD1re80CEMph3CDBSY0liKx33XkrHvKn+jmskiJkTXiSKqQG3yg0umSalTco73wBrQcHTyCWzM1W9zChOIv3fvC3uQSyRfG3pkqxD+7wN6cisaZV7bJuPc5E7+m6fKcvf6sm6mq9PtKf/fGdVgiWqSNKGENDC7D1qcbo4oXIBJ2poS9aE3/E4FmV2Uj69L806Ae66g+Bf6W3VfWVOelLF1ANWRpFbuBRoqufvWrJ50TTZaVlV9Yk7F8sDN2D0C5KGnRzdfDnRShHqG2owX9rEMtD1pvLWosldNo3Yu6q9UV9AKko/dccGyFrAchPWktOX7HdeGe/Wz88UqMEeUfkSTds+hpGiO7YK7FLV0u4/eQw=="};
+const PAYLOAD = {"salt": "aagTV7vy4E15fNTtZSed+g==", "iv": "ZCDOte5OLnxaRqJp", "iter": 600000, "ct": "oN0JTRFx5xHbBxz6UrNqdw18bYLuzBeE3vpjANm+lBt+f7t1urB7azGD4UrojzN+ZiFZbo+YrexM0a0lC/pEoSEw399hoW8Wzbdu6Jow9NpT8iWUjYZS1QzsM78yHgcyTdBFIueAB46GmMEVQNhdpj+M2vdS2svp++6SgmMuiU7bZuAO/3P8scEeU6MQ2NW7WpZOVLPRWsgyj/TmD/sxjbFMv43Ke0tX6mHs+JN4zSniUFvn5DQylcKnq1uO0hx8GZ5/mHrXcaxBm/qt9ckJxOR+kfBhfa5HLJEsjQrAeV1VpysidSO0+0f2VDUWlyBxFqccQDMkRFgD6SPlEpp929p+chtZbptMiqR/XeLpdj6rfMHm6q6/RLgVGh11WkaGZxoMX0PcLCxqPgnw5Kz7CxjkHb5Lf//TgdTF73m0JXeXx6adGExzEPrBa3W2hi+Poy4+//XUde10Y917gDM0QS0W4I0a/+OdUZzO6Xy7dCd/OkzL3CdBJwoNHCfSFbSqIg3iUIV2NX04DDKjRNjUPixOoJ5FY1c2InoAYuG5gDz1iw=="};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
