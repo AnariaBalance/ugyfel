@@ -196,7 +196,7 @@ table.vv tr.priv td{background:var(--bg)}
 </div>
 <main id="app" class="wrap" hidden></main>
 <script>
-const PAYLOAD = {"salt": "DaozR9aUxdJWR/0LmRLS3w==", "iv": "5+Ocj+V5r1zBp5Xc", "iter": 600000, "ct": "W6gnF8w1j22iYfiSxbf24rE3L/yf90yIqqynmwxz+tsKoRF+RN6nL5YX70xuy1nEOoy1a/2lSmFIJn61KGCpV09OQsBd8UQk8ya8ghISTn3TKU/PxFqo5leZHA2JdumqhhpUY3fs2evR3QAEvklp9Ep6RvWgpE11JtTle9nfmJpXruEWRHwJpIVXQ5rL+Uc5uupx5I2F/WKCNm8kGl+c7eiByCse36gzZ2dWNC3n8odnvs98tfT9yhT6rwuYQq32DP+HktCgQ8SB/HKk17Iz1PteReQ4qe5wdvUW3Gp31DNQ02Ng/OR+gDWO6kclwGf1iTIxZSC4myhqNivuF0R1PfPgmiXqIsEt7QfiS2hCXO+gLy/65P4oZNElFchZJXt0a1agIfQPggCMVaRyBJzbeqSvQvp9JoHq17VDk226h2bqMqxD+HlnHrvBi9XRrvci/fWhlyAeRJjJ+rjXwWAjOW1scIHSK4rLR+jeGA0o48a5Fl+xnQrMEi8XoO+ozhN2ijn/608o3BKxYAdrZRA5920S4WanA3hSPPh6s1lgX7qIeg=="};
+const PAYLOAD = {"salt": "Gr2yz/e6JWnoQbIImxX/xQ==", "iv": "4WNhcUGEO4xwqTbL", "iter": 600000, "ct": "5dKtjG0gGYX/ZnUJMkbSZ1wz4oojyoD108KFCUfMld/GUopnm5qiHq7HJueV1ul0LD9yMHlBdari6gyhJJ+huASJ/5SaztjpdUCQ904OFlMkRSQdYskQuc/5wtgKV3Ruevp1sThwdr6uQi2QvTLE+s1ejbDtBofN67zwpa81yay9V8Pi+JkNctwZH6lwiOjYsUVi8L/J3fC5N1/G0vobJr5367xvqtYHV7VcAyDTzJ3ymSht2XpGfBMorkpl4M46zRcTF/gHDlq5l/PaO2ouUiB0Pr1F5ClU4hxMm3rEKwH3/XY6jxbyklvhljIfil90xod63T1SMcuFpmhUmJmRDycDBq31yhtAxwK+FYD3Qj3imEJthJqEeP4jLKv6B1oA7JQ2QXr1oVjT3daMxwEdpokNW66tb1HJ2eJZg9vJAgkz3iExcb6p6784Gyyaa/Fx4rY3jKhN4sok3c0OoONb6L5e8fxpfwSVri2pTIVVtW/9/g+9cz9fOD2lEEYxKAPp0aOQT65z81JNknckNIeSY6SDlVvYJiJUpxqWasxaTXSC2h1WP5iNXABNdh4lCOxvqu0eqioIjwbhn/jgd05DWwlocsZVlnQwSnmec29yKaztP6fgiatREuKpzhYqHaPzSOO1zV3PgbjScdvPF5KsIg=="};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
