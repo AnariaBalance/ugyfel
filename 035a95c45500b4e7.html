@@ -196,7 +196,7 @@ table.vv tr.priv td{background:var(--bg)}
 </div>
 <main id="app" class="wrap" hidden></main>
 <script>
-const PAYLOAD = {"salt": "2y4F3usU+uQL0/cG6EsRcA==", "iv": "NyT2SW9O08pVAGha", "iter": 600000, "ct": "yjX5Tj2Y6c9Qn9SlKSefDEC+ojviBo4hxVe5uJWEaMnvDjSl1zYd399haVJzrNhq15LgYxR3C4idjdGEEp2xOwpPV0Wgaa6zj63SAAE7ihBh5LzQ4EyGmikqEh4IgO3Ev+vEW0W/geBRCxgA2lgNo3gE29yr7DQvDInjexKPE4xE7ftk6BWLPRaP/UPxir9+Gv0/msahcScB3s8siX3N+OXdM4FcxzTg3NUZzuMM5JvjzgjukHuzLFdwsSrimuaty1CaHxapTyxch1PsJX5QhUXFIVDL/X7E3pjVF2lOAhh4pmna0XNwB05vghM2csU81lFYnICz1xY0A+vgzGR8RxFK7X+sq6YX3an7chjSuHUEU2k/M8Za4TniRaKtHbYBh24FsAQw8GZ7jAwSB9fs6LBsIWXMmUgZw9pXlhglpQFXWJusiovWwhmbEfLEf9LTS6/7Ran51sgjIt1WVpB1Q3m9WRriXODwpJENM3ukAEH2lsLq0FWKm3aUTTzCXYMMBjMhnQRN8CMAv1tM7SeFgV+sESbI56XNl4qaadiL1u1+01tIgdtw9bfS1UDWb+SsCnh4e3isCPWViq43n9EjaGADhSTwa8PtexLdqXH+JrEMU4BOJMpS4N3fTyVoYcUO9eS+2dMePtFp4g6fhHw+UTfgZLJzFhLvc7syYeyhh9TsujSbiHtOcGm6/tRK7rx17EfR7eyiToI+DyqFEoYIEUWNGtiM4rs0N6gULP54ViI85kcw39eARai6jw4Q5dDxq6qHYFdSvA2k3fz6PGbVTFo9CVz+GK9qcsa0ZVArZWMj+E9eA6SgoJOXHfJMHsYFonPWLKDnG2hRh3jNZeCykrzxzQNmTAHbGsQ="};
+const PAYLOAD = {"salt": "qgFddQ9UNCqlXyMAbBik3Q==", "iv": "xHNA7lu0aalNtLgJ", "iter": 600000, "ct": "khfZKcSK6B42q18Xy1w5v+07ZNQim4JB/WGSON8VSLNF0QuQch76DKwVXbyslyJl9e8KtQWC08+mu7nXb/NeogBH3poXlf0rSRNfUJ0aX+7aJjqzD/+04pOcb/3FW8xRpewkefH6e389h3FCnfybA1OYZ3NKI3nfcND2fKB8UuPEoM0v7KRlHAGQNyUaHYCE8M7rcfxMZelpwDYIYGpggtdefMNvbux5bDyzgMQTawWJUikUN2mo+kZXQfO0D1cH4t4dVkcuxobPidfDYwWadptxICalLOLm/bH9KHl9WdC9JIjP0J5UYFefiyyMPvd35EehpsimnBmZKagkdHtdpsVUu9MQTZ/AEpWPfH9C/znRhwtkcjLkx2CsFUgwI2Bon4DwP3YjKbsqhDZqR+bcYS0OgI6XkwkNQ/qRx8C14G5ZTrBghlOR+aL2/EYvUOw0MSjNLn0ZnAu9igAMaGXMhr6OR6VoyeuwOPKcDD3bzEo+Vlerj46Ag4uy8ZFkg7o9rp0EVtHvqEF8exjVXCiPmy6RMRvnT3TomyVQ2E/wuxYsoVQpStN5JrVzT2gxuGgHhz81r/Cfcxkx/m4f+2MLSB+P3XNKJgFzI8qAKoYtkrlUW4Cky9ZzDRs7I67x7i8AsUSPERj03giIlDn+9tRpKqQ1T0yT5J9FuZMtktT3H96XF3g06Ax+7iij75QIz8gn+9BHiHH2mDegtMf4jHrHTK/25PjsB50AfGOeAD8azIo5NEA8RKqNeiKGija0SpyZ1KTFWQ8rhpEDktkdwVIVZuAKEF+8Hx5mGJs2knabuomy3Nn/y3X3iVpIq8bmXY113o5vAG/yN6V8ngJlDezz1Ngy+2BhkZ02AcQ="};
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function decrypt(pw){
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
@@ -295,7 +295,7 @@ function render(d, app){
     ? `<section class="warnbox" role="note"><b>Közel vagy az éves kerethez</b><span>Már csak ${ft(C.left)} bevételt szerezhetsz az év végéig. A keret feletti rész után 40% különadó jár – ha várhatóan túllépnéd, beszéljünk.</span></section>` : "";
   const note = d.ugyfel_megj ? `<section class="infobox" role="note">${esc(d.ugyfel_megj)}</section>` : "";
   const miss = C.missing.length
-    ? `<section class="infobox" role="note">A ${monthsTxt(C.missing)} bevételeidet még rögzítjük, ezért az összesítő egyelőre <b>nem teljes</b>. Hamarosan frissítjük.</section>` : "";
+    ? `<section class="infobox" role="note">${/^[aáeéiíoóöőuúüű]/i.test(monthsTxt(C.missing))?"Az":"A"} ${monthsTxt(C.missing)} bevételeidet még rögzítjük, ezért az összesítő egyelőre <b>nem teljes</b>. Hamarosan frissítjük.</section>` : "";
   const proj = C.proj != null ? `<div class="tile"><span class="k">Várható éves bevétel</span><span class="v">${ft(C.proj)}</span><span class="h">ha az eddigi ütemben folytatódik</span></div>` : "";
   const T = d.tetelek || [], isPg = T.some(t=>t.t==="pg");
   const nyLbl = isPg ? "Pénztárgép" : "Nyugta";
